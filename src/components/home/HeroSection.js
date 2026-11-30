@@ -45,7 +45,7 @@ export default function HeroSection() {
               absolutely positioned, so it never changes the grid or the cards. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-16 top-32 z-0 rounded-[2rem] bg-cover bg-center opacity-20 sm:bottom-20 sm:top-56"
+            className="pointer-events-none absolute inset-x-0 bottom-64 top-32 z-0 rounded-[2rem] bg-cover bg-center opacity-20 sm:bottom-44 sm:top-56"
             style={{
               backgroundImage: `url("${HERO_BACKGROUND_URL}")`,
               maskImage: HERO_FADE,
