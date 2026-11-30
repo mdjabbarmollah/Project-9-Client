@@ -13,7 +13,7 @@ import { getPlatformStats } from '@/lib/stats';
 const HERO_BACKGROUND_URL =
   'https://i.ibb.co.com/xK6BVYLN/Gemini-Generated-Image-stx2sustx2sustx2.jpg';
 const HERO_FADE =
-  'linear-gradient(to bottom, transparent, black 35%, black 75%, transparent)';
+  'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)';
 
 export default function HeroSection() {
   const router = useRouter();
@@ -45,7 +45,7 @@ export default function HeroSection() {
               absolutely positioned, so it never changes the grid or the cards. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-72 rounded-[2rem] bg-cover bg-center opacity-20 sm:h-80"
+            className="pointer-events-none absolute inset-x-0 bottom-16 top-32 z-0 rounded-[2rem] bg-cover bg-center opacity-20 sm:bottom-20 sm:top-56"
             style={{
               backgroundImage: `url("${HERO_BACKGROUND_URL}")`,
               maskImage: HERO_FADE,
