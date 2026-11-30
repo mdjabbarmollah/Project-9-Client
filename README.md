@@ -27,8 +27,8 @@ MentorLagbe is a Next.js web application that connects students with verified tu
 ## Links
 
 - **Live frontend:** `<LIVE_FRONTEND_URL>`
-- **Client repository:** `<GITHUB_CLIENT_URL>`
-- **Server repository:** `<GITHUB_SERVER_URL>`
+- **Client repository:** https://github.com/mdjabbarmollah/Project-9-Client
+- **Server repository:** https://github.com/mdjabbarmollah/Project-9-Server
 
 ## Demo Credentials
 
@@ -118,7 +118,7 @@ Every dependency and devDependency declared in `client/package.json`, with a one
 | `npm run payment-qa` | Verify Stripe checkout, success replay, declined card, cancellation, and the admin transactions table. |
 | `node scripts/verify-flows.mjs` | Extra flow checks: duplicate application, free bookmark limit, tutor post limit, applicant acceptance. |
 
-Backend seed and smoke-test commands live in the **server repository** — see `<GITHUB_SERVER_URL>` and the server README.
+Backend seed and smoke-test commands live in the **server repository** — https://github.com/mdjabbarmollah/Project-9-Server — see its README.
 
 ## Design: approved palette
 
@@ -161,7 +161,7 @@ To add covers: place `math.jpg`, `physics.jpg`, etc. in `server/seed-assets` and
 ## Owner checklist
 
 1. Fill site name, tagline, contact details, social links and GitHub links in `src/lib/site.js` / `.env.example`.
-2. Replace `<LIVE_FRONTEND_URL>`, `<GITHUB_CLIENT_URL>` and `<GITHUB_SERVER_URL>` above.
+2. Replace `<LIVE_FRONTEND_URL>` above after deployment. The repository links are already filled in.
 3. Confirm the supplied direct cover links in `covers.json` (all 12 are populated); re-run `npm run sync-covers` if you edit them.
 4. Add Google keys only if Google login is wanted.
 5. Fill the production `NEXT_PUBLIC_API_URL` and deploy.
