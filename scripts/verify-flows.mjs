@@ -91,7 +91,7 @@ try {
   await page.locator('#email').fill('tanvir@mentorlagbe.com');
   await page.locator('#password').fill(PASSWORD);
   await page.locator('form button[type="submit"]').click();
-  await page.waitForURL((u) => u.pathname.startsWith('/dashboard'));
+  await page.waitForURL((u) => u.pathname === '/' || u.pathname.startsWith('/dashboard'));
   await page.goto(WEB + '/dashboard/tutor/post-tuition', { waitUntil: 'networkidle' });
   // The UI replaces the form with a limit notice once the free quota is used.
   let noticeSeen = false;

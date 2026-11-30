@@ -208,10 +208,13 @@ async function signIn(browser, role) {
     await page.locator('#email').fill(role.email);
     await page.locator('#password').fill(PASSWORD);
     await page.locator('form button[type="submit"]').click();
-    await page.waitForURL((url) => url.pathname.startsWith('/dashboard'), { timeout: NAV_TIMEOUT });
+    await page.waitForURL(
+      (url) => url.pathname === '/' || url.pathname.startsWith('/dashboard'),
+      { timeout: NAV_TIMEOUT }
+    );
     await settle(page);
     const storageState = await context.storageState();
-    record('PASS', 'auth', target, 'signed in through the UI and landed on the dashboard');
+    record('PASS', 'auth', target, 'signed in through the UI and landed on home/dashboard');
     return storageState;
   } catch (error) {
     record('FAIL', 'auth', target, `sign-in failed: ${error.message || String(error)}`);

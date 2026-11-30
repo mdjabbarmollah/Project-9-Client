@@ -140,6 +140,10 @@ At 1024px and wider, signed-in users always see the avatar, name, role badge, Da
 
 All page copy is original to this project. No logo, image, text or layout was copied from a reference site. **Testimonials on the home page are sample text for demonstration only** — they are labelled as sample in the component comment, in the UI and here in the README.
 
+## Auth redirect behaviour
+
+A direct sign-in or sign-up (navbar, footer, auth page cross-links) lands on the Home page `/` with a toast. When an action requires login — a dashboard route, upgrading on `/pricing`, or applying on `/tuitions/[id]` — the app adds `?redirect=<path>` and returns the user to that exact section after success. The redirect value is sanitised to local paths only.
+
 ## Google login
 
 The "Sign in with Google" / "Sign up with Google" option is always visible on `/sign-in` and `/sign-up`, using the current site palette. Until Google Cloud credentials are added, clicking it shows a short notice instead of starting the OAuth flow — nothing secret is read by the browser.

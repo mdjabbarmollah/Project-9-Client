@@ -61,7 +61,16 @@ async function signInUI(page, email) {
   await page.locator('#email').fill(email);
   await page.locator('#password').fill(PASSWORD);
   await page.locator('form button[type="submit"]').click();
-  await page.waitForURL((url) => url.pathname.startsWith('/dashboard'), { timeout: 30000 });
+  // Plain sign-in lands on Home; a ?redirect= path would land elsewhere.
+  await page.waitForURL(
+    (url) => url.pathname === '/' || url.pathname.startsWith('/dashboard'),
+    { timeout: 30000 }
+  );
+}
+
+async function openPrivateRoute(page, path = '/dashboard/profile') {
+  await page.goto(`${BASE}${path}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForURL((url) => url.pathname === path, { timeout: 30000 });
 }
 
 async function signOutUI(page) {
@@ -91,11 +100,15 @@ try {
     await page.locator('#password').fill(PASSWORD);
     await page.locator('label:has(input[type="radio"][value="tutor"])').click();
     await page.locator('form button[type="submit"]').click();
-    await page.waitForURL((url) => url.pathname.startsWith('/dashboard'), { timeout: 30000 });
+    await page.waitForURL(
+      (url) => url.pathname === '/' || url.pathname.startsWith('/dashboard'),
+      { timeout: 30000 }
+    );
     await signOutUI(page);
     await signInUI(page, newTutorEmail);
+    await openPrivateRoute(page);
     await page.reload({ waitUntil: 'domcontentloaded' });
-    if (!(await page.url()).includes('/dashboard')) throw new Error('reload left the private route');
+    if (!(await page.url()).includes('/dashboard/profile')) throw new Error('reload left the private route');
     await signOutUI(page);
     return 'private route survived reload';
   });

@@ -95,7 +95,7 @@ try {
   await page.locator('#email').fill(student.email);
   await page.locator('#password').fill(PASSWORD);
   await page.locator('form button[type="submit"]').click();
-  await page.waitForURL((u) => u.pathname.startsWith('/dashboard'));
+  await page.waitForURL((u) => u.pathname === '/' || u.pathname.startsWith('/dashboard'));
   await page.goto(WEB + '/pricing', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Subscribe with Stripe' }).click();
   await page.waitForURL((u) => u.host === 'checkout.stripe.com', { timeout: 60000 });
@@ -155,8 +155,12 @@ try {
   await adminPage.locator('#email').fill('admin@mentorlagbe.com');
   await adminPage.locator('#password').fill(PASSWORD);
   await adminPage.locator('form button[type="submit"]').click();
-  await adminPage.waitForURL((u) => u.pathname.startsWith('/dashboard'));
+  await adminPage.waitForURL(
+    (u) => u.pathname === '/' || u.pathname.startsWith('/dashboard'),
+    { timeout: 30000 }
+  );
   await adminPage.goto(WEB + '/dashboard/admin/transactions', { waitUntil: 'networkidle' });
+  await adminPage.getByText('Transactions', { exact: true }).first().waitFor({ timeout: 15000 });
   const tableText = (await adminPage.locator('body').innerText()).replace(/\s+/g, ' ');
   check(
     'admin transactions table lists the payment',
