@@ -3,112 +3,114 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Warm editorial paper & ink */
-  --background: #f8f4ed;
-  --foreground: #201a15;
-  --card: #fffcf7;
-  --card-foreground: #201a15;
-  --popover: #fffcf7;
-  --popover-foreground: #201a15;
+  /* Approved palette: deep green primary, amber accent, greenish-grey surfaces. */
+  --background: #F6F9F7;
+  --foreground: #14231D;
+  --card: #FFFFFF;
+  --card-foreground: #14231D;
+  --popover: #FFFFFF;
+  --popover-foreground: #14231D;
 
-  /* Terracotta / burnt sienna */
-  --primary: #9c4227;
-  --primary-foreground: #fff8f0;
+  --primary: #0E5B4B;
+  --primary-foreground: #FFFFFF;
 
-  /* Sand, sage & warm ochre */
-  --secondary: #eadfd0;
-  --secondary-foreground: #563826;
-  --muted: #f0e8dc;
-  --muted-foreground: #6f6154;
-  --accent: #c88a2c;
-  --accent-foreground: #241704;
+  --secondary: #E4EDE8;
+  --secondary-foreground: #14231D;
+  --muted: #E7EFEB;
+  --muted-foreground: #4C635A;
 
-  --destructive: #a53b2a;
-  --destructive-foreground: #fff7f2;
+  /* Amber always carries dark ink - never amber text on white. */
+  --accent: #F5B82E;
+  --accent-foreground: #14231D;
 
-  /* Borders are dark enough to clear 3:1 against the page background. */
-  --border: #998976;
-  --input: #998976;
-  --ring: #b45e34;
+  --destructive: #8A2B2B;
+  --destructive-foreground: #FFFFFF;
 
-  --sidebar: #fffcf7;
-  --sidebar-foreground: #201a15;
-  --sidebar-primary: #9c4227;
-  --sidebar-primary-foreground: #fff8f0;
-  --sidebar-accent: #f2e7d8;
-  --sidebar-accent-foreground: #563826;
-  --sidebar-border: #998976;
-  --sidebar-ring: #b45e34;
+  --border: #769287;
+  --input: #769287;
+  --ring: #0E5B4B;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #14231D;
+  --sidebar-primary: #0E5B4B;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E4EDE8;
+  --sidebar-accent-foreground: #14231D;
+  --sidebar-border: #769287;
+  --sidebar-ring: #0E5B4B;
 
   --radius: 0.75rem;
 
-  /* Layered craft palette */
-  --craft-ember: #b4472a;
-  --craft-clay: #d26934;
-  --craft-ochre: #e29a3c;
-  --craft-sage: #77826a;
-  --craft-coral: #d96f4a;
-  --craft-ink-solid: #1a1510;
+  --brand-green: #0E5B4B;
+  --brand-green-deep: #0A4C3E;
+  --brand-green-light: #11644F;
+  --brand-amber: #F5B82E;
+  --brand-amber-light: #F8C85C;
+  --brand-ink: #14231D;
+  --brand-surface: #FFFFFF;
+  --brand-line: #769287;
 
-  /* Kept dark enough that white primary-foreground text stays >= 4.5:1. */
-  --craft-gradient-primary: linear-gradient(135deg, #8f3822 0%, #a94227 46%, #b8502a 100%);
-  --craft-gradient-accent: linear-gradient(135deg, #c98b2f 0%, #e6b052 55%, #f2cf85 100%);
-  --craft-gradient-surface: linear-gradient(160deg, #fffdf9 0%, #f8efe3 52%, #f2e5d5 100%);
-  --craft-gradient-hero: radial-gradient(circle at 76% 32%, rgba(217, 111, 74, 0.16), transparent 46%), linear-gradient(135deg, #fbf7f0 0%, #f3e7d8 100%);
-  --craft-gradient-ink: linear-gradient(145deg, #1b1611 0%, #2b2018 100%);
-  --craft-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 48%, rgba(150, 96, 52, 0.05) 100%);
-  --craft-inner-light: inset 0 1px 0 rgba(255, 246, 230, 0.35), inset 0 -1px 0 rgba(78, 32, 12, 0.2);
-  --craft-shadow-warm: 0 10px 24px -12px rgba(120, 58, 28, 0.55);
+  --craft-gradient-primary: linear-gradient(135deg, #0A4C3E 0%, #0E5B4B 50%, #11644F 100%);
+  --craft-gradient-accent: linear-gradient(135deg, #E9A824 0%, #F5B82E 55%, #F8C85C 100%);
+  --craft-gradient-surface: linear-gradient(160deg, #FFFFFF 0%, #F6F9F7 52%, #E4EDE8 100%);
+  --craft-gradient-hero: radial-gradient(circle at 76% 32%, rgba(14, 91, 75, 0.1), transparent 46%), linear-gradient(135deg, #F6F9F7 0%, #E4EDE8 100%);
+  --craft-gradient-ink: linear-gradient(145deg, #0A1714 0%, #102A22 100%);
+  --craft-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 48%, rgba(14, 91, 75, 0.05) 100%);
+  --craft-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(10, 23, 20, 0.2);
+  --craft-shadow-warm: 0 10px 24px -12px rgba(14, 91, 75, 0.35);
 }
 
 .dark {
-  --background: #17130f;
-  --foreground: #f5eee3;
-  --card: #211b15;
-  --card-foreground: #f5eee3;
-  --popover: #211b15;
-  --popover-foreground: #f5eee3;
+  --background: #0A1714;
+  --foreground: #E7F2ED;
+  --card: #10221D;
+  --card-foreground: #E7F2ED;
+  --popover: #10221D;
+  --popover-foreground: #E7F2ED;
 
-  --primary: #e08a52;
-  --primary-foreground: #1d120b;
+  --primary: #34B68F;
+  --primary-foreground: #0A1714;
 
-  --secondary: #34291f;
-  --secondary-foreground: #ecdac4;
-  --muted: #2c241c;
-  --muted-foreground: #b6a794;
-  --accent: #e8b45a;
-  --accent-foreground: #231704;
+  --secondary: #163029;
+  --secondary-foreground: #E7F2ED;
+  --muted: #142820;
+  --muted-foreground: #A9C4B9;
 
-  --destructive: #e46752;
-  --destructive-foreground: #1c100c;
+  --accent: #F5B82E;
+  --accent-foreground: #14231D;
 
-  --border: #7a6a58;
-  --input: #7a6a58;
-  --ring: #d98a55;
+  --destructive: #B44A4A;
+  --destructive-foreground: #FFFFFF;
 
-  --sidebar: #1c1712;
-  --sidebar-foreground: #f5eee3;
-  --sidebar-primary: #e08a52;
-  --sidebar-primary-foreground: #1d120b;
-  --sidebar-accent: #33291f;
-  --sidebar-accent-foreground: #ecdac4;
-  --sidebar-border: #7a6a58;
-  --sidebar-ring: #d98a55;
+  --border: #6E8E82;
+  --input: #6E8E82;
+  --ring: #34B68F;
 
-  --craft-ember: #cf6b3c;
-  --craft-clay: #e0874b;
-  --craft-ochre: #eda85a;
-  --craft-sage: #9aa487;
-  --craft-coral: #e6845f;
-  --craft-ink-solid: #17130f;
+  --sidebar: #10221D;
+  --sidebar-foreground: #E7F2ED;
+  --sidebar-primary: #34B68F;
+  --sidebar-primary-foreground: #0A1714;
+  --sidebar-accent: #163029;
+  --sidebar-accent-foreground: #E7F2ED;
+  --sidebar-border: #6E8E82;
+  --sidebar-ring: #34B68F;
 
-  --craft-gradient-primary: linear-gradient(135deg, #c9673c 0%, #e0874b 50%, #eda85a 100%);
-  --craft-gradient-accent: linear-gradient(135deg, #c98a2e 0%, #e8b45a 55%, #f3cf87 100%);
-  --craft-gradient-surface: linear-gradient(160deg, #251e17 0%, #1b1611 100%);
-  --craft-gradient-hero: radial-gradient(circle at 76% 32%, rgba(224, 138, 82, 0.14), transparent 46%), linear-gradient(135deg, #1b1611 0%, #261c14 100%);
-  --craft-gradient-ink: linear-gradient(145deg, #17130f 0%, #261c14 100%);
-  --craft-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 48%, rgba(232, 180, 90, 0.035) 100%);
-  --craft-inner-light: inset 0 1px 0 rgba(255, 236, 200, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --brand-green: #34B68F;
+  --brand-green-deep: #0A1714;
+  --brand-green-light: #4FC7A2;
+  --brand-amber: #F5B82E;
+  --brand-amber-light: #F8C85C;
+  --brand-ink: #14231D;
+  --brand-surface: #10221D;
+  --brand-line: #6E8E82;
+
+  --craft-gradient-primary: linear-gradient(135deg, #1C8F70 0%, #34B68F 50%, #4FC7A2 100%);
+  --craft-gradient-accent: linear-gradient(135deg, #E9A824 0%, #F5B82E 55%, #F8C85C 100%);
+  --craft-gradient-surface: linear-gradient(160deg, #10221D 0%, #0A1714 100%);
+  --craft-gradient-hero: radial-gradient(circle at 76% 32%, rgba(52, 182, 143, 0.12), transparent 46%), linear-gradient(135deg, #0A1714 0%, #102A22 100%);
+  --craft-gradient-ink: linear-gradient(145deg, #0A1714 0%, #102A22 100%);
+  --craft-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 48%, rgba(245, 184, 46, 0.035) 100%);
+  --craft-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
   --craft-shadow-warm: 0 10px 26px -12px rgba(0, 0, 0, 0.65);
 }
 
@@ -141,11 +143,14 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-craft-ember: var(--craft-ember);
-  --color-craft-clay: var(--craft-clay);
-  --color-craft-ochre: var(--craft-ochre);
-  --color-craft-sage: var(--craft-sage);
-  --color-craft-coral: var(--craft-coral);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-deep: var(--brand-green-deep);
+  --color-brand-green-light: var(--brand-green-light);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-amber-light: var(--brand-amber-light);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-line: var(--brand-line);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -163,11 +168,10 @@
 }
 
 @layer utilities {
-  /* Tactile, multi-layered primary control */
   .craft-button {
     position: relative;
     isolation: isolate;
-    border-color: rgba(255, 240, 220, 0.24);
+    border-color: rgba(255, 255, 255, 0.24);
     background-color: var(--primary);
     background-image: var(--craft-gradient-primary);
     box-shadow: var(--craft-inner-light), var(--craft-shadow-warm);
@@ -178,10 +182,9 @@
   }
 
   .craft-button:active {
-    box-shadow: var(--craft-inner-light), 0 4px 12px -8px rgba(120, 58, 28, 0.5);
+    box-shadow: var(--craft-inner-light), 0 4px 12px -8px rgba(14, 91, 75, 0.5);
   }
 
-  /* Multi-stop depth on every primary surface and accent chip */
   html [class~="bg-primary"] {
     background-image: var(--craft-gradient-primary);
   }
@@ -189,13 +192,13 @@
   html [data-slot="button"][class~="bg-primary"],
   html [data-slot="badge"][class~="bg-primary"] {
     box-shadow: var(--craft-inner-light), var(--craft-shadow-warm);
-    border-color: rgba(255, 240, 220, 0.18);
+    border-color: rgba(255, 255, 255, 0.18);
   }
 
   html [class~="bg-accent"][class~="text-accent-foreground"] {
     background-image: var(--craft-gradient-accent);
-    box-shadow: var(--craft-inner-light), 0 6px 16px -10px rgba(140, 88, 20, 0.55);
-    border-color: rgba(255, 245, 220, 0.24);
+    box-shadow: var(--craft-inner-light), 0 6px 16px -10px rgba(120, 80, 10, 0.35);
+    border-color: rgba(255, 255, 255, 0.24);
   }
 
   html [class~="bg-card"] {
@@ -211,7 +214,7 @@
   }
 
   .craft-ink {
-    background-color: var(--craft-ink-solid);
+    background-color: var(--brand-green-deep);
     background-image: var(--craft-gradient-ink);
   }
 }
