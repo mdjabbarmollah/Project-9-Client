@@ -45,11 +45,21 @@ export default function SignUpForm() {
   const searchParams = useSearchParams();
   const next = safeRedirect(searchParams.get('redirect'));
   const { user, loading, refresh } = useCurrentUser();
-  const googleEnabled = useGoogleLogin();
+  const { enabled: googleEnabled, checked: googleChecked } = useGoogleLogin();
   const [showPassword, setShowPassword] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   async function handleGoogle() {
-    const { error } = await authClient.signIn.social({ provider: 'google', callbackURL: '/dashboard' });
+    if (!googleChecked || googleLoading) return;
+
+    if (!googleEnabled) {
+      toast.info('Google sign-up will be available soon. Add Google Cloud credentials to activate it.');
+      return;
+    }
+
+    setGoogleLoading(true);
+    const { error } = await authClient.signIn.social({ provider: 'google', callbackURL: next });
+    setGoogleLoading(false);
     if (error) toast.error(error.message || 'Google sign-up failed');
   }
 
@@ -178,12 +188,24 @@ export default function SignUpForm() {
         {isSubmitting ? 'Creating account...' : 'Create Account'}
       </Button>
 
-      {googleEnabled && (
-        <Button type="button" variant="outline" className="h-11 w-full" onClick={handleGoogle}>
-          <FcGoogle className="h-5 w-5" />
-          Sign up with Google
-        </Button>
-      )}
+      <div className="relative flex items-center gap-3">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          Or continue with
+        </span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+
+      <Button
+        type="button"
+        variant="outline"
+        className="h-11 w-full"
+        onClick={handleGoogle}
+        disabled={!googleChecked || googleLoading}
+      >
+        {googleLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FcGoogle className="h-5 w-5" />}
+        Sign up with Google
+      </Button>
     </form>
   );
 }

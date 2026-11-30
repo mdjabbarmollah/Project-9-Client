@@ -3,21 +3,22 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 
-// Google login is opt-in: the server must have both keys AND the client must
-// explicitly enable it. No secret value is ever read by the browser.
+// The Google button is always visible on the auth pages. This hook only checks
+// whether the server has the Google Cloud credentials needed to run the real
+// flow, so the click can show a clear message until those keys are added.
 export function useGoogleLogin() {
-  const [enabled, setEnabled] = useState(false);
+  const [state, setState] = useState({ enabled: false, checked: false });
 
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_GOOGLE_LOGIN !== 'true') return;
     let active = true;
     apiFetch('/api/auth/google-status')
-      .then((data) => active && setEnabled(Boolean(data.enabled)))
-      .catch(() => active && setEnabled(false));
+      .then((data) => active && setState({ enabled: Boolean(data.enabled), checked: true }))
+      .catch(() => active && setState({ enabled: false, checked: true }));
+
     return () => {
       active = false;
     };
   }, []);
 
-  return enabled;
+  return state;
 }
