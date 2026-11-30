@@ -12,8 +12,6 @@ import { getPlatformStats } from '@/lib/stats';
 // the right-hand card column.
 const HERO_BACKGROUND_URL =
   'https://i.ibb.co.com/xK6BVYLN/Gemini-Generated-Image-stx2sustx2sustx2.jpg';
-const HERO_FADE =
-  'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)';
 
 export default function HeroSection() {
   const router = useRouter();
@@ -39,20 +37,17 @@ export default function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-secondary via-background to-background">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
-        <div className="relative">
-          {/* Decorative background stays inside this left column only. It is
-              absolutely positioned, so it never changes the grid or the cards. */}
+      <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-4 py-16 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-24">
+        <div className="relative lg:col-span-2">
+          {/* Clear, unblurred background image. It stays inside this left
+              column only and is absolutely positioned, so it never changes
+              the grid or the cards. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-64 top-32 z-0 rounded-[2rem] bg-cover bg-center opacity-20 sm:bottom-44 sm:top-56"
-            style={{
-              backgroundImage: `url("${HERO_BACKGROUND_URL}")`,
-              maskImage: HERO_FADE,
-              WebkitMaskImage: HERO_FADE,
-            }}
+            className="pointer-events-none absolute inset-x-0 bottom-48 top-8 z-0 bg-contain bg-center bg-no-repeat"
+            style={{ backgroundImage: `url("${HERO_BACKGROUND_URL}")` }}
           />
-          <div className="relative z-10 space-y-7">
+          <div className="relative z-10 space-y-7 bg-background/85 p-6 sm:p-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-1.5 text-sm font-semibold text-primary shadow-sm">
             <ShieldCheck className="h-4 w-4" />
             Admin-approved tutors and batches
@@ -98,39 +93,41 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative hidden h-[460px] lg:block">
-          <div className="absolute inset-0 rounded-[2rem] bg-primary" />
-
-          <div className="absolute left-10 top-12 flex h-24 w-24 items-center justify-center rounded-3xl bg-accent shadow-lg">
-            <BookOpen className="h-11 w-11 text-accent-foreground" />
-          </div>
-
-          <div className="absolute right-10 top-16 flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-semibold text-foreground shadow-md">
-            <ShieldCheck className="h-4 w-4 text-primary" />
-            Verified listings
-          </div>
-
-          <div className="absolute bottom-12 right-12 flex h-20 w-20 items-center justify-center rounded-full bg-card shadow-lg">
-            <Users className="h-9 w-9 text-primary" />
-          </div>
-
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute bottom-28 left-8 w-72 rounded-2xl border border-white/30 bg-card/70 p-5 shadow-xl backdrop-blur-md"
-          >
-            <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent">
-                <Sparkles className="h-5 w-5 text-accent-foreground" />
-              </span>
-              <div>
-                <p className="text-sm text-muted-foreground">Live tuition batches</p>
-                <p className="text-2xl font-extrabold text-foreground">
-                  {stats?.approvedTuitions ?? '—'}
-                </p>
-              </div>
+        <div className="relative hidden min-h-[460px] flex-col justify-between gap-6 overflow-hidden rounded-[2rem] bg-primary p-5 sm:p-6 lg:flex">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-accent shadow-lg">
+              <BookOpen className="h-10 w-10 text-accent-foreground" />
             </div>
-          </motion.div>
+
+            <div className="flex items-center gap-1.5 rounded-full bg-card px-3 py-2 text-xs font-semibold text-foreground shadow-md sm:text-sm">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
+              Verified listings
+            </div>
+          </div>
+
+          <div className="flex items-end justify-between gap-3">
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="min-w-0 flex-1 rounded-2xl border border-white/30 bg-card/70 p-4 shadow-xl backdrop-blur-md"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent">
+                  <Sparkles className="h-5 w-5 text-accent-foreground" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm text-muted-foreground">Live tuition batches</p>
+                  <p className="text-2xl font-extrabold text-foreground">
+                    {stats?.approvedTuitions ?? '—'}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-card shadow-lg sm:h-16 sm:w-16">
+              <Users className="h-7 w-7 text-primary sm:h-9 sm:w-9" />
+            </div>
+          </div>
         </div>
       </div>
     </section>
