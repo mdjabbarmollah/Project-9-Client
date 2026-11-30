@@ -63,8 +63,10 @@ function UserSummary({ user }) {
           {getInitials(user.name)}
         </AvatarFallback>
       </Avatar>
-      <div className="hidden flex-col leading-tight xl:flex">
-        <span className="max-w-[110px] truncate text-sm font-semibold text-foreground">{user.name}</span>
+      <div className="flex flex-col leading-tight">
+        <span className="max-w-[80px] truncate text-sm font-semibold text-foreground xl:max-w-[110px]">
+          {user.name}
+        </span>
         <Badge className={roleStyle[user.role]}>{roleLabel[user.role] || user.role}</Badge>
       </div>
     </div>
@@ -108,22 +110,26 @@ export default function Navbar() {
                 size="sm"
                 nativeButton={false}
                 render={<Link href="/dashboard" />}
+                title="Dashboard"
+                aria-label="Dashboard"
               >
                 <LayoutDashboard className="h-4 w-4" />
-                Dashboard
+                <span className="hidden xl:inline">Dashboard</span>
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
                 nativeButton={false}
                 render={<Link href="/dashboard/profile" />}
+                title="Update Profile"
+                aria-label="Update Profile"
               >
                 <UserCog className="h-4 w-4" />
-                Update Profile
+                <span className="hidden xl:inline">Update Profile</span>
               </Button>
-              <Button variant="outline" size="sm" onClick={handleSignOut}>
+              <Button variant="outline" size="sm" onClick={handleSignOut} title="Sign Out" aria-label="Sign Out">
                 <LogOut className="h-4 w-4" />
-                Sign Out
+                <span className="hidden xl:inline">Sign Out</span>
               </Button>
             </div>
           )}
