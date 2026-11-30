@@ -140,27 +140,29 @@ At 1024px and wider, signed-in users always see the avatar, name, role badge, Da
 
 All page copy is original to this project. No logo, image, text or layout was copied from a reference site. **Testimonials on the home page are sample text for demonstration only** — they are labelled as sample in the component comment, in the UI and here in the README.
 
-## Optional Google login
+## Google login
 
-Google login is off by default and hidden when unconfigured. To enable it:
+The "Sign in with Google" / "Sign up with Google" option is always visible on `/sign-in` and `/sign-up`, using the current site palette. Until Google Cloud credentials are added, clicking it shows a short notice instead of starting the OAuth flow — nothing secret is read by the browser.
 
-1. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the server `.env` (see the server README).
-2. Set `NEXT_PUBLIC_GOOGLE_LOGIN=true` in `client/.env.local`.
-3. Restart both servers. The buttons then appear on `/sign-in` and `/sign-up`.
+To activate the real flow later:
 
-Without both server keys the buttons stay hidden even if the client flag is true. The real Google OAuth flow is not verified here without real credentials.
+1. Create OAuth credentials in Google Cloud and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the server `.env` (see the server README).
+2. Add the server callback URL (`<BETTER_AUTH_URL>/api/auth/callback/google`) as an authorized redirect URI in Google Cloud.
+3. Restart the server. The client detects the keys through the public `/api/auth/google-status` endpoint automatically — no frontend flag is needed.
+
+The real Google OAuth flow is not verified here without real credentials.
 
 ## Cover images
 
-Tuitions use direct ImgBB image links from `server/src/seed/covers.json`, keyed by lowercase subject. A link must start with `https://i.ibb.co/` and end in `.jpg`, `.jpeg`, `.png` or `.webp`. Page links such as `https://ibb.co/xxxx` are not images and are ignored. Subjects without a link use the designed fallback block (deep indigo background, amber GraduationCap icon, small white subject name). No SVG URLs are used.
+Tuitions use direct ImgBB image links from `server/src/seed/covers.json`. Links may use `https://i.ibb.co/` or `https://i.ibb.co.com/` and must end in `.jpg`, `.jpeg`, `.png` or `.webp`. Page links such as `https://ibb.co/xxxx` are not images and are ignored. An optional `byTitle` map overrides a subject cover for a specific card; all 12 seeded tuitions currently have a direct link. Subjects without a link use the designed fallback block (deep indigo background, amber GraduationCap icon, small white subject name). No SVG URLs are used.
 
-To add covers: place `math.jpg`, `physics.jpg`, etc. in `server/seed-assets` and run `npm run upload-covers` in the server folder, or edit `covers.json` by hand with direct links. Then re-run the seed and restart both servers.
+To add covers: place `math.jpg`, `physics.jpg`, etc. in `server/seed-assets` and run `npm run upload-covers` in the server folder, or edit `covers.json` by hand with direct links. Use `npm run sync-covers` to push `byTitle` links into the database without resetting tuitions, or `npm run seed` for a full reset. Restart both servers afterwards.
 
 ## Owner checklist
 
 1. Fill site name, tagline, contact details, social links and GitHub links in `src/lib/site.js` / `.env.example`.
 2. Replace `<LIVE_FRONTEND_URL>`, `<GITHUB_CLIENT_URL>` and `<GITHUB_SERVER_URL>` above.
-3. Supply cover images or direct ImgBB links and re-run the seed.
+3. Confirm the supplied direct cover links in `covers.json` (all 12 are populated); re-run `npm run sync-covers` if you edit them.
 4. Add Google keys only if Google login is wanted.
 5. Fill the production `NEXT_PUBLIC_API_URL` and deploy.
 6. Keep all keys out of chat and out of commits.
