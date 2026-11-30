@@ -1,4 +1,6 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+// Trailing slashes in the env value must not create //api/... URLs, which
+// Vercel serves without CORS headers.
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/+$/, '');
 
 let cachedToken = null;
 
