@@ -7,10 +7,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
 import { BookOpen, Check, Eye, EyeOff, Loader2, Presentation } from 'lucide-react';
+import { FcGoogle } from 'react-icons/fc';
 import { authClient } from '@/lib/auth-client';
 import { apiFetch, clearToken } from '@/lib/api';
 import { safeRedirect } from '@/lib/redirect';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { useGoogleLogin } from '@/hooks/useGoogleLogin';
 import FormField from '@/components/common/FormField';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -43,7 +45,13 @@ export default function SignUpForm() {
   const searchParams = useSearchParams();
   const next = safeRedirect(searchParams.get('redirect'));
   const { user, loading, refresh } = useCurrentUser();
+  const googleEnabled = useGoogleLogin();
   const [showPassword, setShowPassword] = useState(false);
+
+  async function handleGoogle() {
+    const { error } = await authClient.signIn.social({ provider: 'google', callbackURL: '/dashboard' });
+    if (error) toast.error(error.message || 'Google sign-up failed');
+  }
 
   const {
     register,
@@ -169,6 +177,13 @@ export default function SignUpForm() {
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
         {isSubmitting ? 'Creating account...' : 'Create Account'}
       </Button>
+
+      {googleEnabled && (
+        <Button type="button" variant="outline" className="h-11 w-full" onClick={handleGoogle}>
+          <FcGoogle className="h-5 w-5" />
+          Sign up with Google
+        </Button>
+      )}
     </form>
   );
 }

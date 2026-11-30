@@ -7,10 +7,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
+import { FcGoogle } from 'react-icons/fc';
 import { authClient } from '@/lib/auth-client';
 import { apiFetch, clearToken } from '@/lib/api';
 import { safeRedirect } from '@/lib/redirect';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { useGoogleLogin } from '@/hooks/useGoogleLogin';
 import FormField from '@/components/common/FormField';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -27,7 +29,13 @@ export default function SignInForm() {
   // login-এর পরে যে পাতায় যেতে হবে। URL-এ ?redirect=/path থাকলে সেখানে যাবে
   const next = safeRedirect(searchParams.get('redirect'));
   const { user, loading, refresh } = useCurrentUser();
+  const googleEnabled = useGoogleLogin();
   const [showPassword, setShowPassword] = useState(false);
+
+  async function handleGoogle() {
+    const { error } = await authClient.signIn.social({ provider: 'google', callbackURL: '/dashboard' });
+    if (error) toast.error(error.message || 'Google sign-in failed');
+  }
 
   const {
     register,
@@ -106,6 +114,13 @@ export default function SignInForm() {
         {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
         {isSubmitting ? 'Signing in...' : 'Sign In'}
       </Button>
+
+      {googleEnabled && (
+        <Button type="button" variant="outline" className="h-11 w-full" onClick={handleGoogle}>
+          <FcGoogle className="h-5 w-5" />
+          Sign in with Google
+        </Button>
+      )}
     </form>
   );
 }
