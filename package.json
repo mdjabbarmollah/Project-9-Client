@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "qa": "node scripts/qa.mjs",
-    "flows": "node scripts/flows.mjs"
+    "flows": "node scripts/flows.mjs",
+    "payment-qa": "node scripts/payment-qa.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
