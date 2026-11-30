@@ -122,6 +122,6 @@ Backend seed and smoke-test commands live in the **server repository** — see `
 
 Testimonials on the home page are sample text for demonstration only.
 
-Social/GitHub links are sourced from `src/lib/site.js` and remain hidden until the owner fills them in.
+Social links and contact details are configured in `src/lib/site.js` (overridable via the `NEXT_PUBLIC_*` variables in `.env.example`). Empty values are hidden rather than rendered as dead links.
 
 Only the environment variable name `NEXT_PUBLIC_API_URL` is documented. No secret values or real URLs are stored here.
