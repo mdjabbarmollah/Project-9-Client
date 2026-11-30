@@ -115,13 +115,54 @@ Every dependency and devDependency declared in `client/package.json`, with a one
 | `npm run lint` | Run ESLint over the project. |
 | `npm run qa` | Run the Playwright QA suite; results are written to `qa-results.txt`, which is git-ignored. |
 | `npm run flows` | Run the end-to-end flow checks (sign-up, apply/cancel, bookmarks, tuition CRUD, approvals, role changes, profile sync). |
+| `npm run payment-qa` | Verify Stripe checkout, success replay, declined card, cancellation, and the admin transactions table. |
+| `node scripts/verify-flows.mjs` | Extra flow checks: duplicate application, free bookmark limit, tutor post limit, applicant acceptance. |
 
 Backend seed and smoke-test commands live in the **server repository** — see `<GITHUB_SERVER_URL>` and the server README.
 
-## Notes
+## Design: approved palette
 
-Testimonials on the home page are sample text for demonstration only.
+`src/app/globals.css` is the single source of colour. The approved palette is:
 
-Social links and contact details are configured in `src/lib/site.js` (overridable via the `NEXT_PUBLIC_*` variables in `.env.example`). Empty values are hidden rather than rendered as dead links.
+| Token | Light | Dark |
+|-------|-------|------|
+| Primary (deep green) | `#0E5B4B` | `#34B68F` |
+| Accent (amber) | `#F5B82E` | `#F5B82E` |
+| Background (greenish-grey) | `#F6F9F7` | `#0A1714` |
 
-Only the environment variable name `NEXT_PUBLIC_API_URL` is documented. No secret values or real URLs are stored here.
+Amber surfaces always carry dark ink (`#14231D`); amber text on white is never used. Components reference theme tokens (`bg-primary`, `text-accent-foreground`, `bg-brand-green-deep`) rather than hard-coded colours. Body text is at least 4.5:1 against its background; borders and large text are at least 3:1.
+
+## Navbar decision
+
+At 1024px and wider, signed-in users always see the avatar, name, role badge, Dashboard, Update Profile and Sign Out. From 1280px the actions show labels beside their icons; between 1024px and 1279px they are icon-only with `title` and `aria-label` for accessibility. Below 1024px the existing sheet menu is unchanged.
+
+## Copy and testimonials policy
+
+All page copy is original to this project. No logo, image, text or layout was copied from a reference site. **Testimonials on the home page are sample text for demonstration only** — they are labelled as sample in the component comment, in the UI and here in the README.
+
+## Optional Google login
+
+Google login is off by default and hidden when unconfigured. To enable it:
+
+1. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the server `.env` (see the server README).
+2. Set `NEXT_PUBLIC_GOOGLE_LOGIN=true` in `client/.env.local`.
+3. Restart both servers. The buttons then appear on `/sign-in` and `/sign-up`.
+
+Without both server keys the buttons stay hidden even if the client flag is true. The real Google OAuth flow is not verified here without real credentials.
+
+## Cover images
+
+Tuitions use direct ImgBB image links from `server/src/seed/covers.json`, keyed by lowercase subject. A link must start with `https://i.ibb.co/` and end in `.jpg`, `.jpeg`, `.png` or `.webp`. Page links such as `https://ibb.co/xxxx` are not images and are ignored. Subjects without a link use the designed fallback block (deep green background, amber GraduationCap icon, small white subject name). No SVG URLs are used.
+
+To add covers: place `math.jpg`, `physics.jpg`, etc. in `server/seed-assets` and run `npm run upload-covers` in the server folder, or edit `covers.json` by hand with direct links. Then re-run the seed and restart both servers.
+
+## Owner checklist
+
+1. Fill site name, tagline, contact details, social links and GitHub links in `src/lib/site.js` / `.env.example`.
+2. Replace `<LIVE_FRONTEND_URL>`, `<GITHUB_CLIENT_URL>` and `<GITHUB_SERVER_URL>` above.
+3. Supply cover images or direct ImgBB links and re-run the seed.
+4. Add Google keys only if Google login is wanted.
+5. Fill the production `NEXT_PUBLIC_API_URL` and deploy.
+6. Keep all keys out of chat and out of commits.
+
+No secret values or real URLs beyond the owner's public contact/social links are stored here.
