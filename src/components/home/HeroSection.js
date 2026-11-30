@@ -8,6 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { getPlatformStats } from '@/lib/stats';
 
+// Owner-supplied hero background. Used only in the left text column, never in
+// the right-hand card column.
+const HERO_BACKGROUND_URL =
+  'https://i.ibb.co.com/xK6BVYLN/Gemini-Generated-Image-stx2sustx2sustx2.jpg';
+const HERO_FADE =
+  'linear-gradient(to bottom, transparent, black 35%, black 75%, transparent)';
+
 export default function HeroSection() {
   const router = useRouter();
   const [search, setSearch] = useState('');
@@ -33,7 +40,19 @@ export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-secondary via-background to-background">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
-        <div className="space-y-7">
+        <div className="relative">
+          {/* Decorative background stays inside this left column only. It is
+              absolutely positioned, so it never changes the grid or the cards. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-72 rounded-[2rem] bg-cover bg-center opacity-20 sm:h-80"
+            style={{
+              backgroundImage: `url("${HERO_BACKGROUND_URL}")`,
+              maskImage: HERO_FADE,
+              WebkitMaskImage: HERO_FADE,
+            }}
+          />
+          <div className="relative z-10 space-y-7">
           <span className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-1.5 text-sm font-semibold text-primary shadow-sm">
             <ShieldCheck className="h-4 w-4" />
             Admin-approved tutors and batches
@@ -76,6 +95,7 @@ export default function HeroSection() {
               </div>
             ))}
           </dl>
+          </div>
         </div>
 
         <div className="relative hidden h-[460px] lg:block">
