@@ -91,7 +91,25 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Logo />
+        {/* Dashboard sits at the far left, before the MentorLagbe logo. */}
+        <div className="flex items-center gap-3 xl:gap-4">
+          {user && (
+            <div className="hidden lg:block">
+              <Button
+                variant="ghost"
+                size="sm"
+                nativeButton={false}
+                render={<Link href="/dashboard" />}
+                title="Dashboard"
+                aria-label="Dashboard"
+              >
+                <LayoutDashboard className="h-4 w-4" />
+                <span className="hidden xl:inline">Dashboard</span>
+              </Button>
+            </div>
+          )}
+          <Logo />
+        </div>
 
         <div className="hidden items-center gap-5 lg:flex xl:gap-7">
           {navLinks.map((link) => (
@@ -105,17 +123,6 @@ export default function Navbar() {
           {user && (
             <div className="hidden items-center gap-2 lg:flex xl:gap-3">
               <UserSummary user={user} />
-              <Button
-                variant="ghost"
-                size="sm"
-                nativeButton={false}
-                render={<Link href="/dashboard" />}
-                title="Dashboard"
-                aria-label="Dashboard"
-              >
-                <LayoutDashboard className="h-4 w-4" />
-                <span className="hidden xl:inline">Dashboard</span>
-              </Button>
               <Button
                 variant="ghost"
                 size="sm"
@@ -163,6 +170,19 @@ export default function Navbar() {
                 <SheetTitle>Menu</SheetTitle>
               </SheetHeader>
 
+              {/* On small screens Dashboard sits right below the Menu title. */}
+              {user && (
+                <div className="mt-4">
+                  <Button
+                    variant="outline"
+                    nativeButton={false}
+                    render={<Link href="/dashboard" onClick={() => setMobileOpen(false)} />}
+                  >
+                    Dashboard
+                  </Button>
+                </div>
+              )}
+
               <div className="mt-6 flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <Link
@@ -180,13 +200,6 @@ export default function Navbar() {
                 {user ? (
                   <>
                     <UserSummary user={user} />
-                    <Button
-                      variant="outline"
-                      nativeButton={false}
-                      render={<Link href="/dashboard" onClick={() => setMobileOpen(false)} />}
-                    >
-                      Dashboard
-                    </Button>
                     <Button
                       variant="outline"
                       nativeButton={false}

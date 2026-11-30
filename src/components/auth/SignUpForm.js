@@ -58,7 +58,12 @@ export default function SignUpForm() {
     }
 
     setGoogleLoading(true);
-    const { error } = await authClient.signIn.social({ provider: 'google', callbackURL: next });
+    // BetterAuth resolves a relative callbackURL against its own API origin,
+    // so send the absolute frontend origin to land back on the website.
+    const { error } = await authClient.signIn.social({
+      provider: 'google',
+      callbackURL: `${window.location.origin}${next}`,
+    });
     setGoogleLoading(false);
     if (error) toast.error(error.message || 'Google sign-up failed');
   }
