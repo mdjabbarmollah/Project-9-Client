@@ -7,6 +7,8 @@ import FadeIn from '@/components/common/FadeIn';
 import SectionHeading from '@/components/common/SectionHeading';
 import HowItWorks from '@/components/home/HowItWorks';
 import CtaBanner from '@/components/home/CtaBanner';
+import AboutFaq from '@/components/about/AboutFaq';
+import GuidingPrinciples from '@/components/about/GuidingPrinciples';
 import { Button } from '@/components/ui/button';
 import { getPlatformStats } from '@/lib/stats';
 
@@ -122,8 +124,10 @@ export default function AboutContent() {
         </div>
       </section>
 
+      <GuidingPrinciples />
       <HowItWorks />
       <CtaBanner />
+      <AboutFaq />
     </>
   );
 }
