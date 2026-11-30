@@ -122,15 +122,15 @@ Backend seed and smoke-test commands live in the **server repository** — see `
 
 ## Design: approved palette
 
-`src/app/globals.css` is the single source of colour. The approved palette is:
+`src/app/globals.css` is the single source of colour. The palette is deep indigo with an amber accent and cool blue-grey surfaces, as requested by the owner:
 
 | Token | Light | Dark |
 |-------|-------|------|
-| Primary (deep green) | `#0E5B4B` | `#34B68F` |
+| Primary (deep indigo) | `#25467E` | `#6D9BF2` |
 | Accent (amber) | `#F5B82E` | `#F5B82E` |
-| Background (greenish-grey) | `#F6F9F7` | `#0A1714` |
+| Background (blue-grey) | `#F5F7FC` | `#0B1223` |
 
-Amber surfaces always carry dark ink (`#14231D`); amber text on white is never used. Components reference theme tokens (`bg-primary`, `text-accent-foreground`, `bg-brand-green-deep`) rather than hard-coded colours. Body text is at least 4.5:1 against its background; borders and large text are at least 3:1.
+Amber surfaces always carry dark ink (`#16203A`); amber text on white is never used. Components reference theme tokens (`bg-primary`, `text-accent-foreground`, `bg-brand-primary-deep`) rather than hard-coded colours. Body text is at least 4.5:1 against its background; borders and large text are at least 3:1.
 
 ## Navbar decision
 
@@ -152,7 +152,7 @@ Without both server keys the buttons stay hidden even if the client flag is true
 
 ## Cover images
 
-Tuitions use direct ImgBB image links from `server/src/seed/covers.json`, keyed by lowercase subject. A link must start with `https://i.ibb.co/` and end in `.jpg`, `.jpeg`, `.png` or `.webp`. Page links such as `https://ibb.co/xxxx` are not images and are ignored. Subjects without a link use the designed fallback block (deep green background, amber GraduationCap icon, small white subject name). No SVG URLs are used.
+Tuitions use direct ImgBB image links from `server/src/seed/covers.json`, keyed by lowercase subject. A link must start with `https://i.ibb.co/` and end in `.jpg`, `.jpeg`, `.png` or `.webp`. Page links such as `https://ibb.co/xxxx` are not images and are ignored. Subjects without a link use the designed fallback block (deep indigo background, amber GraduationCap icon, small white subject name). No SVG URLs are used.
 
 To add covers: place `math.jpg`, `physics.jpg`, etc. in `server/seed-assets` and run `npm run upload-covers` in the server folder, or edit `covers.json` by hand with direct links. Then re-run the seed and restart both servers.
 

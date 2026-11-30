@@ -4,7 +4,7 @@ import { GraduationCap } from 'lucide-react';
 // Uses only palette tokens and fills the same image area as a real cover.
 export default function CoverFallback({ subject, compact = false }) {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-brand-green-deep text-white">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-brand-primary-deep text-white">
       <GraduationCap
         className={compact ? 'h-6 w-6 text-accent' : 'h-12 w-12 text-accent sm:h-16 sm:w-16'}
         aria-hidden="true"
