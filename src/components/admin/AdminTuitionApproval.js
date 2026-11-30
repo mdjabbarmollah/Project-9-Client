@@ -3,11 +3,12 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Check, GraduationCap, Loader2, X } from 'lucide-react';
+import { Check, Loader2, X } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { formatDate, formatTaka } from '@/lib/format';
 import { ApprovalBadge } from '@/components/admin/shared';
 import EmptyState from '@/components/common/EmptyState';
+import CoverFallback from '@/components/tuition/CoverFallback';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
@@ -145,9 +146,9 @@ export default function AdminTuitionApproval() {
                         className="h-14 w-24 rounded-lg object-cover"
                       />
                     ) : (
-                      <span className="flex h-14 w-24 items-center justify-center rounded-lg bg-secondary">
-                        <GraduationCap className="h-5 w-5 text-primary" />
-                      </span>
+                      <div className="h-14 w-24 overflow-hidden rounded-lg">
+                        <CoverFallback subject={tuition.subject} compact />
+                      </div>
                     )}
                   </TableCell>
                   <TableCell className="min-w-[200px]">

@@ -8,6 +8,7 @@ import { Bookmark, BookmarkCheck, CalendarDays, GraduationCap, MapPin, Monitor }
 import { apiFetch } from '@/lib/api';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import ApplyDialog from '@/components/tuition/ApplyDialog';
+import CoverFallback from '@/components/tuition/CoverFallback';
 import EmptyState from '@/components/common/EmptyState';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -141,9 +142,7 @@ export default function TuitionDetails({ id }) {
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full items-center justify-center">
-              <GraduationCap className="h-20 w-20 text-primary/50" />
-            </div>
+            <CoverFallback subject={tuition.subject} />
           )}
         </div>
 
