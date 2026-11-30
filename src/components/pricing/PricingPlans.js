@@ -91,7 +91,11 @@ export default function PricingPlans() {
 
     if (!user) {
       return (
-        <Button className="w-full" nativeButton={false} render={<Link href="/sign-up" />}>
+        <Button
+          className="w-full"
+          nativeButton={false}
+          render={<Link href="/sign-up?redirect=/pricing" />}
+        >
           Sign up to upgrade
         </Button>
       );
@@ -202,7 +206,7 @@ export default function PricingPlans() {
                     variant="outline"
                     className="w-full"
                     nativeButton={false}
-                    render={<Link href={user ? '/tuitions' : '/sign-up'} />}
+                    render={<Link href={user ? '/tuitions' : '/sign-up?redirect=/pricing'} />}
                   >
                     {user ? 'Browse tuitions' : 'Get started free'}
                   </Button>

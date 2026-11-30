@@ -208,7 +208,11 @@ export default function TuitionDetails({ id }) {
         {!userLoading && !user && (
           <div className="space-y-3 rounded-xl bg-secondary p-4">
             <p className="text-sm text-primary">Sign in as a student to apply for this batch.</p>
-            <Button className="w-full" nativeButton={false} render={<Link href="/sign-in" />}>
+            <Button
+              className="w-full"
+              nativeButton={false}
+              render={<Link href={`/sign-in?redirect=/tuitions/${id}`} />}
+            >
               Sign In to Apply
             </Button>
           </div>

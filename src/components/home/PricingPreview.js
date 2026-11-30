@@ -13,7 +13,7 @@ const plans = [
     price: '$0',
     features: ['Save up to 5 bookmarks', 'Apply to approved batches', 'Track application status'],
     cta: 'Start for free',
-    href: '/sign-up',
+    href: '/sign-up?redirect=/pricing',
   },
   {
     audience: 'For Students',
@@ -31,7 +31,7 @@ const plans = [
     price: '$0',
     features: ['Post up to 2 tuitions', 'Manage applicants', 'Admin approval required'],
     cta: 'Start for free',
-    href: '/sign-up',
+    href: '/sign-up?redirect=/pricing',
   },
   {
     audience: 'For Tutors',

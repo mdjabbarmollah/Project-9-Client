@@ -5,7 +5,14 @@ import SignUpForm from '@/components/auth/SignUpForm';
 
 export const metadata = { title: 'Sign Up | MentorLagbe' };
 
-export default function SignUpPage() {
+export default async function SignUpPage({ searchParams }) {
+  const raw = await searchParams;
+  const value = Array.isArray(raw?.redirect) ? raw.redirect[0] : raw?.redirect;
+  const suffix =
+    typeof value === 'string' && value.startsWith('/') && !value.startsWith('//')
+      ? `?redirect=${encodeURIComponent(value)}`
+      : '';
+
   return (
     <AuthShell
       title="Create your account"
@@ -13,7 +20,7 @@ export default function SignUpPage() {
       footer={
         <>
           Already have an account?{' '}
-          <Link href="/sign-in" className="font-semibold text-primary hover:underline">
+          <Link href={`/sign-in${suffix}`} className="font-semibold text-primary hover:underline">
             Sign in
           </Link>
         </>
