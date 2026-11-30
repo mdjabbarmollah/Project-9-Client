@@ -57,7 +57,7 @@ export default function HowItWorks() {
               <Card
                 key={step.title}
                 {...(isLinked ? { href } : {})}
-                className={`group flex h-full flex-col gap-5 rounded-2xl border border-border bg-background p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${
+                className={`premium-hover group flex h-full flex-col gap-5 rounded-2xl border border-border bg-background p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${
                   isLinked ? 'cursor-pointer' : ''
                 }`}
               >

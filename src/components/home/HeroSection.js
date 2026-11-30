@@ -14,14 +14,6 @@ import VerifiedTutors from '@/components/home/VerifiedTutors';
 const HERO_BACKGROUND_URL =
   'https://i.ibb.co.com/xK6BVYLN/Gemini-Generated-Image-stx2sustx2sustx2.jpg';
 
-// Premium mixed palette for the verified panel: deep charcoal-plum base with
-// champagne-gold and soft rose glows instead of a flat indigo/blue background.
-const VERIFIED_PANEL_BACKGROUND = [
-  'radial-gradient(circle at 84% 12%, rgba(245, 184, 46, 0.22), transparent 42%)',
-  'radial-gradient(circle at 8% 90%, rgba(176, 105, 132, 0.22), transparent 48%)',
-  'linear-gradient(150deg, #100C18 0%, #251728 46%, #3B2630 74%, #5D3B2C 100%)',
-].join(', ');
-
 export default function HeroSection() {
   const router = useRouter();
   const [search, setSearch] = useState('');
@@ -75,10 +67,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div
-          className="relative hidden min-h-[360px] flex-col justify-between gap-3 overflow-hidden rounded-[2rem] border border-white/10 bg-[#140E1C] p-5 shadow-[0_20px_45px_-24px_rgba(10,6,14,0.85)] lg:flex"
-          style={{ backgroundImage: VERIFIED_PANEL_BACKGROUND }}
-        >
+        <div className="premium-surface relative hidden min-h-[360px] flex-col justify-between gap-3 overflow-hidden rounded-[2rem] border border-white/10 p-5 shadow-[0_20px_45px_-24px_rgba(10,6,14,0.85)] lg:flex">
           <div className="flex items-start justify-between gap-3">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-accent shadow-lg">
               <BookOpen className="h-8 w-8 text-accent-foreground" />

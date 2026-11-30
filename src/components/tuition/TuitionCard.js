@@ -12,7 +12,7 @@ export default function TuitionCard({ tuition }) {
   const isOnline = mode === 'Online';
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="premium-hover group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative h-44 w-full overflow-hidden bg-secondary">
         {bannerImage ? (
           <Image

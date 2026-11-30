@@ -145,7 +145,7 @@ export default function VerifiedTutors() {
             <Link
               key={tutor.key}
               href={`/tuitions/${tutor.tuitionId}`}
-              className="group flex items-center gap-2 rounded-lg border border-white/30 bg-card/75 p-1 shadow-lg backdrop-blur-md transition hover:bg-card hover:shadow-xl"
+              className="premium-hover group flex items-center gap-2 rounded-lg border border-white/30 bg-card/75 p-1 shadow-lg backdrop-blur-md transition hover:bg-card hover:shadow-xl"
             >
               <Avatar className="h-7 w-7 shrink-0 ring-2 ring-accent">
                 <AvatarImage src={tutor.photo} alt={tutor.name} />

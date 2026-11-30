@@ -44,12 +44,12 @@ export default function StatsTestimonials() {
 
   return (
     <>
-      <section className="bg-primary text-primary-foreground">
+      <section className="premium-surface text-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           {statItems.map((item) => (
             <div key={item.label} className="text-center">
               <p className="text-4xl font-extrabold">{item.value ?? '—'}</p>
-              <p className="mt-1 text-sm text-primary-foreground/80">{item.label}</p>
+              <p className="mt-1 text-sm text-amber-100/80">{item.label}</p>
             </div>
           ))}
         </div>
@@ -71,7 +71,7 @@ export default function StatsTestimonials() {
               {testimonials.map((item) => (
                 <CarouselItem key={item.name} className="pl-4 md:basis-1/2">
                   <div className="flex h-full flex-col gap-5 rounded-2xl border border-border bg-card p-7 shadow-sm">
-                    <Quote className="h-8 w-8 text-primary" />
+                    <Quote className="h-8 w-8 text-amber-700 dark:text-amber-300" />
                     <p className="flex-1 leading-relaxed text-muted-foreground">{item.text}</p>
                     <div className="flex items-center justify-between border-t border-border pt-5">
                       <div>

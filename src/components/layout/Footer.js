@@ -24,7 +24,7 @@ const visibleSocials = socials.filter((item) => item.href && iconByLabel[item.la
 
 export default function Footer() {
   return (
-    <footer className="craft-ink text-white/75">
+    <footer className="premium-surface text-white/75">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <Logo inverse />

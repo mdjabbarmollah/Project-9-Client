@@ -42,7 +42,7 @@ export default function PopularSubjects() {
               <Link
                 key={name}
                 href={`/tuitions?subject=${encodeURIComponent(name)}`}
-                className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-background p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:bg-primary hover:shadow-lg"
+                className="premium-hover group flex flex-col items-center gap-3 rounded-2xl border border-border bg-background p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary transition-colors duration-300 group-hover:bg-accent">
                   <Icon className="h-6 w-6 text-primary group-hover:text-accent-foreground" />

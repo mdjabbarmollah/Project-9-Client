@@ -11,7 +11,8 @@
   --popover: #FFFFFF;
   --popover-foreground: #16203A;
 
-  --primary: #25467E;
+  /* Premium plum/gold replaces the old indigo primary across the whole site. */
+  --primary: #3B2630;
   --primary-foreground: #FFFFFF;
 
   --secondary: #E6EBF5;
@@ -28,7 +29,7 @@
 
   --border: #6F7E9C;
   --input: #6F7E9C;
-  --ring: #25467E;
+  --ring: #8A5A2B;
 
   --sidebar: #FFFFFF;
   --sidebar-foreground: #16203A;
@@ -41,23 +42,41 @@
 
   --radius: 0.75rem;
 
-  --brand-primary: #25467E;
-  --brand-primary-deep: #16203A;
-  --brand-primary-light: #2F5596;
+  --brand-primary: #3B2630;
+  --brand-primary-deep: #100C18;
+  --brand-primary-light: #5D3B2C;
   --brand-amber: #F5B82E;
   --brand-amber-light: #F8C85C;
   --brand-ink: #16203A;
   --brand-surface: #FFFFFF;
   --brand-line: #6F7E9C;
 
-  --craft-gradient-primary: linear-gradient(135deg, #1E3A6B 0%, #25467E 50%, #2F5596 100%);
+  --craft-gradient-primary: var(--premium-gradient);
   --craft-gradient-accent: linear-gradient(135deg, #E9A824 0%, #F5B82E 55%, #F8C85C 100%);
   --craft-gradient-surface: linear-gradient(160deg, #FFFFFF 0%, #F5F7FC 52%, #E6EBF5 100%);
   --craft-gradient-hero: radial-gradient(circle at 76% 32%, rgba(37, 70, 126, 0.1), transparent 46%), linear-gradient(135deg, #F5F7FC 0%, #E6EBF5 100%);
   --craft-gradient-ink: linear-gradient(145deg, #0B1223 0%, #16203A 100%);
   --craft-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 48%, rgba(37, 70, 126, 0.05) 100%);
   --craft-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(11, 18, 35, 0.2);
-  --craft-shadow-warm: 0 10px 24px -12px rgba(37, 70, 126, 0.35);
+  --craft-shadow-warm: 0 10px 24px -12px rgba(16, 12, 24, 0.45);
+
+  /* Shared premium palette used by the verified panel, stats band, CTA, footer
+     and interactive accents across the whole site. */
+  --premium-ink: #100c18;
+  --premium-plum: #251728;
+  --premium-mauve: #3b2630;
+  --premium-cocoa: #5d3b2c;
+  --premium-gold: #f5b82e;
+  --premium-gold-light: #f8c85c;
+  --premium-gradient: linear-gradient(
+    150deg,
+    var(--premium-ink) 0%,
+    var(--premium-plum) 46%,
+    var(--premium-mauve) 74%,
+    var(--premium-cocoa) 100%
+  );
+  --premium-glow: radial-gradient(circle at 84% 12%, rgba(245, 184, 46, 0.22), transparent 42%),
+    radial-gradient(circle at 8% 90%, rgba(176, 105, 132, 0.22), transparent 48%);
 }
 
 .dark {
@@ -68,8 +87,8 @@
   --popover: #121D36;
   --popover-foreground: #E6ECFA;
 
-  --primary: #6D9BF2;
-  --primary-foreground: #0B1223;
+  --primary: #E7C98A;
+  --primary-foreground: #140E1C;
 
   --secondary: #1B2949;
   --secondary-foreground: #E6ECFA;
@@ -84,34 +103,34 @@
 
   --border: #62769C;
   --input: #62769C;
-  --ring: #6D9BF2;
+  --ring: #E7C98A;
 
   --sidebar: #121D36;
   --sidebar-foreground: #E6ECFA;
-  --sidebar-primary: #6D9BF2;
-  --sidebar-primary-foreground: #0B1223;
+  --sidebar-primary: #E7C98A;
+  --sidebar-primary-foreground: #140E1C;
   --sidebar-accent: #1B2949;
   --sidebar-accent-foreground: #E6ECFA;
   --sidebar-border: #62769C;
-  --sidebar-ring: #6D9BF2;
+  --sidebar-ring: #E7C98A;
 
-  --brand-primary: #6D9BF2;
-  --brand-primary-deep: #0B1223;
-  --brand-primary-light: #8FB1F7;
+  --brand-primary: #E7C98A;
+  --brand-primary-deep: #100C18;
+  --brand-primary-light: #F8C85C;
   --brand-amber: #F5B82E;
   --brand-amber-light: #F8C85C;
   --brand-ink: #16203A;
   --brand-surface: #121D36;
   --brand-line: #62769C;
 
-  --craft-gradient-primary: linear-gradient(135deg, #4B7FD6 0%, #6D9BF2 50%, #8FB1F7 100%);
+  --craft-gradient-primary: var(--premium-gradient);
   --craft-gradient-accent: linear-gradient(135deg, #E9A824 0%, #F5B82E 55%, #F8C85C 100%);
   --craft-gradient-surface: linear-gradient(160deg, #121D36 0%, #0B1223 100%);
   --craft-gradient-hero: radial-gradient(circle at 76% 32%, rgba(109, 155, 242, 0.14), transparent 46%), linear-gradient(135deg, #0B1223 0%, #16203A 100%);
   --craft-gradient-ink: linear-gradient(145deg, #0B1223 0%, #16203A 100%);
   --craft-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 48%, rgba(245, 184, 46, 0.035) 100%);
   --craft-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-  --craft-shadow-warm: 0 10px 26px -12px rgba(0, 0, 0, 0.65);
+  --craft-shadow-warm: 0 10px 26px -12px rgba(245, 184, 46, 0.16);
 }
 
 @theme inline {
@@ -165,6 +184,39 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Premium mixed palette shared by the verified panel, stats band, CTA and
+   footer: charcoal-plum base with champagne-gold and soft rose glows. */
+@utility premium-surface {
+  background-color: #140e1c;
+  background-image: var(--premium-glow), var(--premium-gradient);
+}
+
+/* Colour-only hover treatment for cards and clickable tiles. Text content is
+   untouched; only the colour of the label/icon changes for contrast. */
+.premium-hover {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
+    background-image 180ms ease, box-shadow 180ms ease;
+}
+
+.premium-hover:hover,
+.premium-hover:focus-visible {
+  background-color: #140e1c;
+  background-image: var(--premium-glow), var(--premium-gradient);
+  border-color: rgba(245, 184, 46, 0.45);
+  color: #fff;
+  box-shadow: 0 16px 30px -18px rgba(16, 12, 24, 0.8);
+}
+
+.premium-hover:hover :where(p, span, h3, h4, dt, dd, small):not([class*="bg-accent"]):not([class*="text-accent-foreground"]),
+.premium-hover:focus-visible :where(p, span, h3, h4, dt, dd, small):not([class*="bg-accent"]):not([class*="text-accent-foreground"]) {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.premium-hover:hover :where(svg):not(.lucide-star),
+.premium-hover:focus-visible :where(svg):not(.lucide-star) {
+  color: var(--premium-gold-light);
 }
 
 @layer utilities {

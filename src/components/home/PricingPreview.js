@@ -59,7 +59,7 @@ export default function PricingPreview() {
         {plans.map((plan) => (
           <div
             key={plan.name}
-            className="relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className="premium-hover relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             {plan.badge && (
               <Badge className="absolute right-5 top-5 bg-accent text-accent-foreground hover:bg-accent">
