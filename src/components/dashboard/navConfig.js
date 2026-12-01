@@ -12,7 +12,6 @@ import {
   Users,
 } from 'lucide-react';
 
-// প্রতি role-এর sidebar menu। Route-গুলো পরের batch-এ বানানো হবে
 export const navByRole = {
   student: [
     { href: '/dashboard/student', label: 'Overview', icon: LayoutDashboard },
@@ -36,7 +35,6 @@ export const navByRole = {
   ],
 };
 
-// সব role-এর জন্য একই account menu
 export const accountNav = [{ href: '/dashboard/profile', label: 'Update Profile', icon: UserCog }];
 
 export const roleHome = (role) => `/dashboard/${role}`;

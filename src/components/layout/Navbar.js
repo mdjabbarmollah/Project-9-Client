@@ -37,7 +37,6 @@ const getInitials = (name = '') =>
     .map((part) => part[0].toUpperCase())
     .join('') || 'U';
 
-// একটা link, বর্তমান পাতা হলে সবুজ রঙে দেখাবে
 function NavLink({ href, label }) {
   const pathname = usePathname();
   const active = href === '/' ? pathname === '/' : pathname.startsWith(href);
@@ -53,7 +52,6 @@ function NavLink({ href, label }) {
   );
 }
 
-// Avatar, নাম ও role badge
 function UserSummary({ user }) {
   return (
     <div className="flex items-center gap-2.5">
@@ -91,7 +89,6 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Dashboard sits at the far left, before the MentorLagbe logo. */}
         <div className="flex items-center gap-3 xl:gap-4">
           {user && (
             <div className="hidden lg:block">
@@ -170,7 +167,6 @@ export default function Navbar() {
                 <SheetTitle>Menu</SheetTitle>
               </SheetHeader>
 
-              {/* On small screens Dashboard sits right below the Menu title. */}
               {user && (
                 <div className="mt-4">
                   <Button

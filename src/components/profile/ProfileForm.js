@@ -44,7 +44,6 @@ const getInitials = (name = '') =>
     .map((part) => part[0].toUpperCase())
     .join('') || 'U';
 
-// সব role-এর profile পাতা: নাম, phone, bio ও ছবি (ImgBB-তে আপলোড হয়ে backend-এ সেভ হয়)
 export default function ProfileForm() {
   const { user, refresh } = useCurrentUser();
   const [file, setFile] = useState(null);
@@ -60,14 +59,12 @@ export default function ProfileForm() {
     defaultValues: { name: '', phone: '', bio: '' },
   });
 
-  // Profile আসার পরে form-এ বর্তমান তথ্য বসানো
   useEffect(() => {
     if (user) {
       reset({ name: user.name || '', phone: user.phone || '', bio: user.bio || '' });
     }
   }, [user, reset]);
 
-  // Preview-এর জন্য তৈরি URL মুক্ত রাখা, যাতে memory না বাড়ে
   useEffect(() => {
     return () => {
       if (preview) URL.revokeObjectURL(preview);
@@ -101,7 +98,6 @@ export default function ProfileForm() {
     try {
       let imageUrl;
 
-      // ছবি বাছাই করা থাকলে আগে ImgBB-তে আপলোড হবে
       if (file) {
         const formData = new FormData();
         formData.append('image', file);

@@ -2,7 +2,6 @@ import TuitionDetails from '@/components/tuition/TuitionDetails';
 
 export const metadata = { title: 'Tuition Details | MentorLagbe' };
 
-// Next.js-এর নতুন নিয়ম: params একটা Promise, তাই await করতে হয়
 export default async function TuitionDetailsPage({ params }) {
   const { id } = await params;
 

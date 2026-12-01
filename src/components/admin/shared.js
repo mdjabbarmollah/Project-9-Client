@@ -1,6 +1,5 @@
 import { Badge } from '@/components/ui/badge';
 
-// Admin পাতাগুলোর জন্য একই format ও badge
 export const formatUsd = (value) =>
   `$${Number(value || 0).toLocaleString('en-US', {
     minimumFractionDigits: 2,

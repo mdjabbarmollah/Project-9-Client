@@ -3,7 +3,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-// বর্তমান পাতার আশেপাশের কয়েকটা page number দেখানো হবে
 function getVisiblePages(current, total) {
   const start = Math.max(1, current - 2);
   const end = Math.min(total, current + 2);

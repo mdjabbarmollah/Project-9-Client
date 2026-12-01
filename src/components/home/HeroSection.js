@@ -9,8 +9,6 @@ import { Input } from '@/components/ui/input';
 import { getPlatformStats } from '@/lib/stats';
 import VerifiedTutors from '@/components/home/VerifiedTutors';
 
-// Owner-supplied hero background. Used only in the left text column, never in
-// the right-hand card column.
 const HERO_BACKGROUND_URL =
   'https://i.ibb.co.com/xK6BVYLN/Gemini-Generated-Image-stx2sustx2sustx2.jpg';
 
@@ -23,7 +21,6 @@ export default function HeroSection() {
     getPlatformStats().then(setStats).catch(() => setStats(null));
   }, []);
 
-  // Search চাপলে Browse Tuitions পাতায় search শব্দ নিয়ে যাবে
   function handleSearch(event) {
     event.preventDefault();
     const query = search.trim();
@@ -40,9 +37,6 @@ export default function HeroSection() {
     <section className="relative overflow-hidden bg-[image:var(--craft-gradient-hero)]">
       <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-4 pt-16 sm:px-6 lg:grid-cols-3 lg:items-start lg:px-8 lg:pt-24">
         <div className="relative lg:col-span-2">
-          {/* Clear, unblurred background image. It stays inside this left
-              column only and is absolutely positioned, so it never changes
-              the grid or the cards. */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 top-8 z-0 bg-contain bg-center bg-no-repeat"
@@ -107,8 +101,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Full-width search and stats: same outer padding as the hero grid, with
-          extra breathing room below the heading and the verified list. */}
       <div className="mx-auto max-w-7xl space-y-9 px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-12">
         <form
           onSubmit={handleSearch}
@@ -128,8 +120,6 @@ export default function HeroSection() {
           </Button>
         </form>
 
-        {/* Same full width as the search bar; each stat is centred inside its
-            own third so the left and right margins stay equal. */}
         <dl className="grid grid-cols-3 gap-4 text-center">
           {statItems.map((item) => (
             <div key={item.label} className="space-y-1">

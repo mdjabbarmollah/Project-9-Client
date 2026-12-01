@@ -20,7 +20,6 @@ const principles = [
   },
 ];
 
-// About page-এ "How MentorLagbe Works"-এর উপরে দেখানো হয়
 export default function GuidingPrinciples() {
   return (
     <section className="bg-background py-20">

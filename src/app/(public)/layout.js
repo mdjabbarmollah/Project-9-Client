@@ -1,7 +1,6 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
-// সব public পাতায় Navbar ও Footer থাকবে
 export default function PublicLayout({ children }) {
   return (
     <div className="flex min-h-screen flex-col">

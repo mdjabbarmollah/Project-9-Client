@@ -17,7 +17,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 const roleName = (role) => (role ? role.charAt(0).toUpperCase() + role.slice(1) : '');
 
-// একটা ছোট তথ্যের বক্স
 function InfoTile({ icon: Icon, label, value }) {
   return (
     <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
@@ -54,8 +53,6 @@ export default function TuitionDetails({ id }) {
 
   useEffect(() => {
     let active = true;
-    // Reset the view when the route id changes, before the new fetch resolves.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setStatus('loading');
 
     apiFetch(`/api/tuitions/${id}`)
@@ -79,7 +76,6 @@ export default function TuitionDetails({ id }) {
   const isStudent = user?.role === 'student';
   const isSaved = Boolean(user?.bookmarks?.includes(id));
 
-  // Bookmark যোগ বা সরানো। Free student-এর ৫টা সীমা backend-এ যাচাই হয়
   async function toggleBookmark() {
     setBookmarking(true);
     try {

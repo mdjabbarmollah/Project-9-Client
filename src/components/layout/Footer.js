@@ -11,7 +11,6 @@ const quickLinks = [
   { href: '/about', label: 'About' },
 ];
 
-// X uses the new FaXTwitter mark, never the old Twitter bird.
 const iconByLabel = {
   X: FaXTwitter,
   Facebook: FaFacebookF,
@@ -19,7 +18,6 @@ const iconByLabel = {
   GitHub: FaGithub,
 };
 
-// Only links configured in src/lib/site.js are rendered. Empty = hidden.
 const visibleSocials = socials.filter((item) => item.href && iconByLabel[item.label]);
 
 export default function Footer() {

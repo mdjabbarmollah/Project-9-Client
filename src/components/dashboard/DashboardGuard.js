@@ -20,14 +20,12 @@ function DashboardLoading() {
   );
 }
 
-// Dashboard-এর দরজা: login না থাকলে বের করে দেবে, অন্য role-এর পাতায় ঢুকতে দেবে না
 export default function DashboardGuard({ children }) {
   const router = useRouter();
   const pathname = usePathname();
   const { data: session, isPending } = authClient.useSession();
   const { user, loading } = useCurrentUser();
 
-  // Reload-এর পরে session চেক শেষ হওয়ার আগে কিছু করে না, তাই login পাতায় পাঠায় না
   useEffect(() => {
     if (!isPending && !session) {
       router.replace(`/sign-in?redirect=${encodeURIComponent(pathname)}`);
@@ -37,7 +35,6 @@ export default function DashboardGuard({ children }) {
   const area = pathname.split('/')[2];
   const wrongRole = Boolean(user) && ROLE_AREAS.includes(area) && area !== user.role;
 
-  // Role মেলেনি হলে নিজের dashboard-এ পাঠানো
   useEffect(() => {
     if (wrongRole) router.replace(roleHome(user.role));
   }, [wrongRole, user, router]);

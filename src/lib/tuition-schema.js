@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { CLASS_LEVELS, MODES, SUBJECTS } from '@/lib/constants';
 
-// Tuition create ও edit, দুই জায়গায় একই নিয়ম
 export const tuitionSchema = z.object({
   title: z
     .string()

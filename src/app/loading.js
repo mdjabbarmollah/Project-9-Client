@@ -1,6 +1,5 @@
 import { Loader2 } from 'lucide-react';
 
-// পেজ ডেটা আনার সময় দেখানো loading state
 export default function Loading() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">

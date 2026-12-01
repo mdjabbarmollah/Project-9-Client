@@ -35,7 +35,6 @@ const values = [
   },
 ];
 
-// About পাতার সব section
 export default function AboutContent() {
   const [stats, setStats] = useState(null);
 

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { GraduationCap } from 'lucide-react';
 
-// Navbar ও Footer-এ একই logo, শুধু রঙ আলাদা হয়
 export default function Logo({ inverse = false }) {
   return (
     <Link href="/" className="flex items-center gap-2.5">

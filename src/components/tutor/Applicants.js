@@ -13,7 +13,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 const selectClass =
   'h-10 rounded-md border border-input bg-background px-3 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
-// Tutor-এর সব টিউশনে আসা application। Accept বা Reject করা যাবে
 export default function Applicants() {
   const [applications, setApplications] = useState(null);
   const [error, setError] = useState('');
@@ -26,7 +25,6 @@ export default function Applicants() {
       .catch((err) => setError(err.message));
   }, []);
 
-  // Filter-এর জন্য শুধু সেই টিউশনগুলো, যেখানে application আছে
   const tuitionOptions = useMemo(() => {
     if (!applications) return [];
     const seen = new Map();

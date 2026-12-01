@@ -1,6 +1,5 @@
 import { Inbox } from 'lucide-react';
 
-// কিছু না থাকলে dashed border-এর খালি অবস্থা দেখাবে
 export default function EmptyState({ title, description, action }) {
   return (
     <div className="mt-10 flex flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed border-border bg-card px-6 py-14 text-center">

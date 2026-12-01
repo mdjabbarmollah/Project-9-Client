@@ -4,8 +4,6 @@ import SectionHeading from '@/components/common/SectionHeading';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
-// Free vs Pro — both audiences, as required on the home page.
-// Prices for Pro are the same fixed server-side prices used by Stripe.
 const plans = [
   {
     audience: 'For Students',

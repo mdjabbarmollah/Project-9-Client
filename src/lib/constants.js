@@ -1,4 +1,3 @@
-// Backend-এর seed data-র সাথে মিলিয়ে এই মানগুলো রাখা হয়েছে
 export const PAGE_SIZE = 9;
 
 export const SUBJECTS = ['Math', 'Physics', 'Chemistry', 'Biology', 'Programming', 'IELTS', 'English'];

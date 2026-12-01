@@ -8,7 +8,6 @@ import EmptyState from '@/components/common/EmptyState';
 import TuitionCard, { TuitionCardSkeleton } from '@/components/tuition/TuitionCard';
 import { apiFetch } from '@/lib/api';
 
-// Backend থেকে সর্বশেষ ৬টি approved টিউশন আনবে
 export default function FeaturedTuitions() {
   const [tuitions, setTuitions] = useState([]);
   const [status, setStatus] = useState('loading');

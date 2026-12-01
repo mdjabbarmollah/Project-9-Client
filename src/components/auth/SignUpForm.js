@@ -39,7 +39,6 @@ const roles = [
   },
 ];
 
-// Sign up: নাম, email, password ও role বাছাই। Admin role এখানে দেওয়া যায় না
 export default function SignUpForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -58,8 +57,6 @@ export default function SignUpForm() {
     }
 
     setGoogleLoading(true);
-    // BetterAuth resolves a relative callbackURL against its own API origin,
-    // so send the absolute frontend origin to land back on the website.
     const { error } = await authClient.signIn.social({
       provider: 'google',
       callbackURL: `${window.location.origin}${next}`,
@@ -80,7 +77,6 @@ export default function SignUpForm() {
 
   const selectedRole = watch('role');
 
-  // আগে থেকে login থাকলে sign up পাতা দেখানোর দরকার নেই
   useEffect(() => {
     if (!loading && user) {
       router.replace(next);

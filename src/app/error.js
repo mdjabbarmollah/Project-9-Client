@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
 
-// কোনো error হলে এই পাতা দেখাবে
 export default function ErrorPage({ error, reset }) {
   useEffect(() => {
     console.error(error);

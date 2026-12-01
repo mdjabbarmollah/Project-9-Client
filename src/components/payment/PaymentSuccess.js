@@ -8,7 +8,6 @@ import { apiFetch } from '@/lib/api';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { Button } from '@/components/ui/button';
 
-// Stripe থেকে ফিরে এসে session যাচাই করে plan আপডেট নিশ্চিত করে
 export default function PaymentSuccess() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -19,8 +18,6 @@ export default function PaymentSuccess() {
 
   useEffect(() => {
     if (!sessionId) {
-      // ESLint: the initial failed state is derived from the missing query param.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStatus('failed');
       setMessage('No payment session was found.');
       return;
@@ -69,7 +66,6 @@ export default function PaymentSuccess() {
         <p className="max-w-md text-muted-foreground">
           Thank you for upgrading. Your new limits apply right away.
         </p>
-        {/* Shared provider refresh দিয়ে navbar ও dashboard নতুন plan দেখায় */}
         <Button onClick={() => { refresh(); router.push('/dashboard'); }}>Go to dashboard</Button>
       </div>
     );

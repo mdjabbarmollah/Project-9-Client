@@ -1,6 +1,5 @@
 import { Label } from '@/components/ui/label';
 
-// Label, input ও error message একসাথে। সব form-এ একই চেহারা
 export default function FormField({ id, label, error, hint, children }) {
   return (
     <div className="space-y-2">

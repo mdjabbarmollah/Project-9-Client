@@ -29,7 +29,6 @@ const getInitials = (name = '') =>
     .map((part) => part[0].toUpperCase())
     .join('') || 'U';
 
-// Overview পাতা শুধু ঠিক সেই URL-এ active হবে, বাকিগুলো নিজের sub-path-এও
 function isActive(pathname, href, role) {
   if (href === roleHome(role)) return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -67,7 +66,6 @@ function NavList({ role, pathname, collapsed = false, onNavigate }) {
   );
 }
 
-// Dashboard-এর সব পাতার কাঠামো: sidebar, top bar ও main content
 export default function DashboardShell({ user, children }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -88,7 +86,6 @@ export default function DashboardShell({ user, children }) {
 
   return (
     <div className="flex min-h-screen bg-background">
-      {/* Desktop sidebar */}
       <aside
         className={`sticky top-0 hidden h-screen shrink-0 flex-col overflow-hidden border-r border-border bg-card p-4 transition-[width] duration-300 md:flex ${
           collapsed ? 'w-20' : 'w-64'
@@ -116,7 +113,6 @@ export default function DashboardShell({ user, children }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-2">
-            {/* Mobile: sidebar একটা sheet হিসেবে খুলবে */}
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
                 render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" />}
@@ -137,7 +133,6 @@ export default function DashboardShell({ user, children }) {
               </SheetContent>
             </Sheet>
 
-            {/* Desktop: sidebar ছোট ও বড় করার বোতাম */}
             <Button
               variant="ghost"
               size="icon"

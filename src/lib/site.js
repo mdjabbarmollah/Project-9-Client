@@ -1,6 +1,3 @@
-// Single place for site identity, contact details and external links.
-// The owner fills in the optional NEXT_PUBLIC_* values before going live.
-// Empty link values are never rendered (see Footer.js), so no dead links ship.
 
 const read = (value) => (typeof value === 'string' ? value.trim() : '');
 
@@ -21,8 +18,6 @@ export const githubUrls = {
   server: read(process.env.NEXT_PUBLIC_GITHUB_SERVER_URL),
 };
 
-// Owner's public profiles. Overridable with NEXT_PUBLIC_* variables.
-// An empty value is hidden by the footer, never rendered as a dead link.
 export const socials = [
   { label: 'X', href: read(process.env.NEXT_PUBLIC_SOCIAL_X) || 'https://x.com/mdjabbarmollah' },
   { label: 'Facebook', href: read(process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK) || 'https://www.facebook.com/tom.hunter.77' },

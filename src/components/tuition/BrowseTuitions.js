@@ -23,7 +23,6 @@ const subjectItems = withAll('All subjects', SUBJECTS);
 const classItems = withAll('All class levels', CLASS_LEVELS);
 const modeItems = withAll('Online & Offline', MODES);
 
-// একটা dropdown filter
 function FilterSelect({ label, items, value, onChange }) {
   return (
     <Select items={items} value={value || ALL} onValueChange={onChange}>
@@ -46,7 +45,6 @@ export default function BrowseTuitions() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // সব filter URL থেকে আসে, তাই link share বা refresh করলেও অবস্থা থাকে
   const search = searchParams.get('search') || '';
   const subject = searchParams.get('subject') || '';
   const classLevel = searchParams.get('classLevel') || '';
@@ -58,20 +56,15 @@ export default function BrowseTuitions() {
   const [status, setStatus] = useState('loading');
   const [reloadKey, setReloadKey] = useState(0);
 
-  // Timer-এর ভেতরে সবচেয়ে নতুন URL পড়ার জন্য
   const latestParams = useRef(searchParams);
   useEffect(() => {
     latestParams.current = searchParams;
   }, [searchParams]);
 
-  // URL থেকে search বদলালে search box-এর লেখাও মিলিয়ে নেওয়া হয়
   useEffect(() => {
-    // Keep the input in sync when the URL changes (back/forward or reset).
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSearchInput((prev) => (prev.trim() === search ? prev : search));
   }, [search]);
 
-  // URL-এর একটা বা একাধিক অংশ বদলানো। ভ্যালি "all" বা খালি হলে সেই অংশ মুছে যাবে
   function updateParams(changes) {
     const params = new URLSearchParams(latestParams.current.toString());
     Object.entries(changes).forEach(([key, value]) => {
@@ -82,7 +75,6 @@ export default function BrowseTuitions() {
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   }
 
-  // Typing বন্ধ হওয়ার ০.৪৫ সেকেন্ড পরে live search চালু হবে
   useEffect(() => {
     const timer = setTimeout(() => {
       const trimmed = searchInput.trim();
@@ -93,10 +85,8 @@ export default function BrowseTuitions() {
     }, 450);
 
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchInput]);
 
-  // Backend থেকে filter ও page অনুযায়ী টিউশন আনা
   useEffect(() => {
     let active = true;
 
@@ -106,8 +96,6 @@ export default function BrowseTuitions() {
     if (classLevel) query.set('classLevel', classLevel);
     if (mode) query.set('mode', mode);
 
-    // Show the skeleton while the new filter/page request is in flight.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setStatus('loading');
     apiFetch(`/api/tuitions?${query.toString()}`)
       .then((data) => {

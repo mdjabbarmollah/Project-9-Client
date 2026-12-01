@@ -8,7 +8,6 @@ const styles = {
 
 const labels = { pending: 'Pending', accepted: 'Accepted', rejected: 'Rejected' };
 
-// Application-এর status দেখানোর একই badge, student ও tutor দুই পাতায় ব্যবহার হবে
 export default function StatusBadge({ status }) {
   return <Badge className={styles[status] || ''}>{labels[status] || status}</Badge>;
 }

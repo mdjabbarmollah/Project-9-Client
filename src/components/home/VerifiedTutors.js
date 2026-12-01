@@ -7,20 +7,13 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { apiFetch } from '@/lib/api';
 
-// The verified list shows between one and three cards: every verified tutor is
-// shown when there are fewer than three, and the list is capped at three when
-// there are more. Avatars use the tutor's real logo, then their profile
-// picture, then the first two letters of their name.
 const MAX_VISIBLE_TUTORS = 3;
 
-// Star ratings are sample values (like the home-page testimonials), not real
-// reviews. Names, subjects, photos and destinations come from the API.
 const DEMO_RATINGS = [4.9, 4.8, 4.6, 4.3];
 
 const firstText = (...values) =>
   values.find((value) => typeof value === 'string' && value.trim())?.trim() || '';
 
-// e.g. "Rahim Uddin" -> "RA", "Nusrat" -> "NU"
 function initialsFromName(name) {
   return firstText(name).slice(0, 2).toUpperCase() || 'T';
 }
@@ -62,8 +55,6 @@ function TutorSkeleton() {
   );
 }
 
-// Verified listing card: up to three unique tutors, each linking to the detail
-// page of one of their approved tuitions (which also shows the tutor profile).
 export default function VerifiedTutors() {
   const [tutors, setTutors] = useState([]);
   const [status, setStatus] = useState('loading');
@@ -71,8 +62,6 @@ export default function VerifiedTutors() {
   useEffect(() => {
     let active = true;
 
-    // The full approved list is used (not just the six featured batches) so the
-    // card always finds up to four distinct tutors, even on a freshly seeded DB.
     apiFetch('/api/tuitions?limit=50')
       .then((result) => {
         if (!active) return;
@@ -94,8 +83,6 @@ export default function VerifiedTutors() {
             name,
             title: TUTOR_TITLES[tuition.subject] || `${tuition.subject || 'General'} Tutor`,
             subject: tuition.subject || 'Tuition',
-            // Logo first, then profile picture; undefined lets the avatar show
-            // the two-letter name fallback when neither is available.
             photo:
               firstText(
                 profile.logo,
@@ -124,7 +111,6 @@ export default function VerifiedTutors() {
     };
   }, []);
 
-  // Keep every available tutor (at least one) but never render more than three.
   const visibleTutors = tutors.slice(0, MAX_VISIBLE_TUTORS);
 
   if (status === 'error' || (status === 'ready' && visibleTutors.length === 0)) return null;

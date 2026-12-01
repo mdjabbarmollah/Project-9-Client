@@ -4,9 +4,6 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { authClient } from '@/lib/auth-client';
 import { apiFetch } from '@/lib/api';
 
-// One shared source of truth for the signed-in user. Mounted once in the root
-// layout so the navbar, dashboards and forms all see the same value, and a
-// single refresh() updates every consumer immediately.
 const UserContext = createContext(null);
 
 export function UserProvider({ children }) {
@@ -21,8 +18,6 @@ export function UserProvider({ children }) {
     if (isPending) return;
 
     if (!userId) {
-      // Signed out (or session not yet established): clear the shared user.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setUser(null);
       setChecked(true);
       return;

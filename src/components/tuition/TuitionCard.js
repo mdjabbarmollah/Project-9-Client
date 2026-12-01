@@ -6,7 +6,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 
-// একটা টিউশন card। Grid-এ সব card সমান উচ্চতা পায়
 export default function TuitionCard({ tuition }) {
   const { _id, title, subject, classLevel, mode, monthlyFee, tutorName, bannerImage } = tuition;
   const isOnline = mode === 'Online';
@@ -74,7 +73,6 @@ export default function TuitionCard({ tuition }) {
   );
 }
 
-// ডেটা আসার আগে দেখানো placeholder card
 export function TuitionCardSkeleton() {
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">

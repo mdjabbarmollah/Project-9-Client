@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-/**
- * End-to-end flow checks for MentorLagbe (Playwright UI + backend API helpers).
- * Run with: npm run flows   (start the backend and frontend first)
- * Demo account data comes from server/src/seed/seed.js - no real secrets here.
- */
 import { chromium } from '@playwright/test';
 
 const BASE = (process.env.FLOWS_BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
@@ -61,7 +56,6 @@ async function signInUI(page, email) {
   await page.locator('#email').fill(email);
   await page.locator('#password').fill(PASSWORD);
   await page.locator('form button[type="submit"]').click();
-  // Plain sign-in lands on Home; a ?redirect= path would land elsewhere.
   await page.waitForURL(
     (url) => url.pathname === '/' || url.pathname.startsWith('/dashboard'),
     { timeout: 30000 }
@@ -92,7 +86,6 @@ const newTutorEmail = `qa-flow-${Date.now()}@example.com`;
 const testTuitionTitle = `QA Flow Batch ${Date.now().toString().slice(-6)}`;
 
 try {
-  // 1. Sign up as a tutor, sign in, reload a private route, sign out.
   await step('tutor sign-up -> sign-in -> reload -> sign-out', async () => {
     await page.goto(`${BASE}/sign-up`, { waitUntil: 'domcontentloaded' });
     await page.locator('#name').fill(newTutorName);
@@ -113,7 +106,6 @@ try {
     return 'private route survived reload';
   });
 
-  // 2. Student applies, sees Pending, cancels.
   await step('student applies -> pending -> cancel', async () => {
     const tuition = await tuitionByTitle('Physics for HSC Batch');
     await signInUI(page, 'sadia@mentorlagbe.com');
@@ -134,7 +126,6 @@ try {
     return 'pending application created and cancelled';
   });
 
-  // 3. Student saves a bookmark and removes it.
   await step('student bookmark add -> saved list -> remove', async () => {
     const tuition = await tuitionByTitle('Chemistry for HSC Students');
     await signInUI(page, 'imran@mentorlagbe.com');
@@ -150,7 +141,6 @@ try {
     return 'bookmark appeared in Saved Tuitions and was removed';
   });
 
-  // 4. Tutor posts a tuition with a banner, sees Pending, toggles, edits, deletes.
   let postedId;
   await step('tutor posts with banner -> pending -> toggle -> edit -> delete', async () => {
     await signInUI(page, 'rahim@mentorlagbe.com');
@@ -192,7 +182,6 @@ try {
     return `banner uploaded (${banner > 0 ? 'preview shown' : 'stored URL'}), pending, toggled and edited`;
   });
 
-  // 5. Admin approves the pending tuition; it appears on Browse Tuitions.
   await step('admin approves tuition -> appears on Browse Tuitions', async () => {
     const adminToken = await tokenFor('admin@mentorlagbe.com');
     await api(`/api/admin/tuitions/${postedId}/approval`, {
@@ -212,7 +201,6 @@ try {
     return 'approved tuition visible on public Browse Tuitions';
   });
 
-  // 6. Admin changes a role and changes it back.
   await step('admin changes role and restores it', async () => {
     await signInUI(page, 'admin@mentorlagbe.com');
     await page.goto(`${BASE}/dashboard/admin/users`, { waitUntil: 'domcontentloaded' });
@@ -228,7 +216,6 @@ try {
     return 'tutor -> student -> tutor';
   });
 
-  // 7. Profile name change reaches the navbar without a reload.
   await step('profile name change appears in navbar immediately', async () => {
     await signInUI(page, 'sadia@mentorlagbe.com');
     await page.goto(`${BASE}/dashboard/profile`, { waitUntil: 'domcontentloaded' });
@@ -238,7 +225,6 @@ try {
     await page.getByText('Profile updated').first().waitFor({ timeout: 15000 });
     const navbarName = page.locator('header').getByText(changedName, { exact: true });
     await navbarName.waitFor({ timeout: 15000 });
-    // Restore the seeded demo name.
     await page.locator('#name').fill('Sadia Akter');
     await page.getByRole('button', { name: 'Save changes' }).click();
     await page.getByText('Profile updated').first().waitFor({ timeout: 15000 });
@@ -246,7 +232,6 @@ try {
     return 'navbar updated without reload; demo name restored';
   });
 
-  // Clean up the test tuition through the authenticated API.
   await step('delete test tuition', async () => {
     if (!postedId) throw new Error('no test tuition was created');
     const token = await tokenFor('rahim@mentorlagbe.com');

@@ -21,7 +21,6 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-// Student-এর সব application। শুধু pending হলে cancel করা যাবে
 export default function MyApplications() {
   const [applications, setApplications] = useState(null);
   const [error, setError] = useState('');

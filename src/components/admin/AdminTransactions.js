@@ -16,7 +16,6 @@ const ROLE_FILTERS = [
   { value: 'tutor', label: 'Tutors' },
 ];
 
-// Stripe থেকে আসা সব subscription payment
 export default function AdminTransactions() {
   const [payments, setPayments] = useState(null);
   const [error, setError] = useState('');

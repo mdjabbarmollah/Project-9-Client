@@ -3,9 +3,6 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 
-// The Google button is always visible on the auth pages. This hook only checks
-// whether the server has the Google Cloud credentials needed to run the real
-// flow, so the click can show a clear message until those keys are added.
 export function useGoogleLogin() {
   const [state, setState] = useState({ enabled: false, checked: false });
 

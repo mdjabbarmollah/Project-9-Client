@@ -22,7 +22,6 @@ const steps = [
     icon: Send,
     title: 'Apply & Connect',
     text: 'Send your schedule and a short note. Tutors accept or reject your application.',
-    // Student logged in → নিজের application section, নাহলে Browse Tuitions (সেখান থেকে apply করা যাবে)
     href: (user) => (user?.role === 'student' ? '/dashboard/student/my-applications' : '/tuitions'),
   },
   {
@@ -50,7 +49,6 @@ export default function HowItWorks() {
             const Icon = step.icon;
             const href = typeof step.href === 'function' ? step.href(user) : step.href;
             const isLinked = Boolean(href);
-            // শেষ কার্ডের কোনো link নেই, তাই সেটি আগের মতোই div থাকবে
             const Card = isLinked ? Link : 'div';
 
             return (

@@ -9,7 +9,6 @@ import TuitionCard from '@/components/tuition/TuitionCard';
 import EmptyState from '@/components/common/EmptyState';
 import { Button } from '@/components/ui/button';
 
-// Student-এর saved tuitions। Free plan-এ সর্বোচ্চ ৫টা থাকতে পারে
 export default function SavedTuitions() {
   const { user, refresh } = useCurrentUser();
   const [tuitions, setTuitions] = useState(null);

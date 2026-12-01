@@ -9,7 +9,6 @@ import { Textarea } from '@/components/ui/textarea';
 const selectClass =
   'h-11 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
-// Create ও Edit form-এর সব field এক জায়গায়
 export default function TuitionFormFields({ register, errors, bannerPreview, bannerError, onBannerChange }) {
   return (
     <div className="space-y-6">
@@ -94,7 +93,6 @@ export default function TuitionFormFields({ register, errors, bannerPreview, ban
           className="flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 border-dashed border-border bg-background p-4 text-center transition-colors hover:border-primary"
         >
           {bannerPreview ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={bannerPreview} alt="Banner preview" className="h-48 w-full rounded-xl object-cover" />
           ) : (
             <>

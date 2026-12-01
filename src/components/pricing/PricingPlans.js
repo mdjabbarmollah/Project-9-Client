@@ -11,7 +11,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-// রিকোয়ারমেন্ট অনুযায়ী দাম: Tutor $15, Student $10 (Stripe-এ USD)
 const AUDIENCES = {
   tutor: {
     label: 'For Tutors',
@@ -45,7 +44,6 @@ const AUDIENCES = {
   },
 };
 
-// তুলনার টেবিলের সারি। true = ✓, false = –, লেখা = নির্দিষ্ট সংখ্যা
 const COMPARISON = {
   tutor: [
     { feature: 'Tuition posts', free: '2', pro: 'Unlimited' },
@@ -74,7 +72,6 @@ export default function PricingPlans() {
   const canBuy = user && (user.role === 'student' || user.role === 'tutor');
   const matchesAudience = canBuy && user.role === audience;
 
-  // Backend নিজে user-এর role দেখে amount ঠিক করে, তাই শুধু checkout URL-এ যেতে হবে
   async function startCheckout() {
     setCheckingOut(true);
     try {

@@ -19,7 +19,6 @@ const FILTERS = [
   { value: 'all', label: 'All' },
 ];
 
-// Tutor-এর post approve বা reject করা। Approve হলেই public পাতায় দেখাবে
 export default function AdminTuitionApproval() {
   const [filter, setFilter] = useState('pending');
   const [tuitions, setTuitions] = useState(null);
@@ -31,8 +30,6 @@ export default function AdminTuitionApproval() {
     let active = true;
     const path = filter === 'all' ? '/api/admin/tuitions' : `/api/admin/tuitions?status=${filter}`;
 
-    // Clear stale rows before the filtered fetch resolves.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTuitions(null);
     setError('');
     apiFetch(path, { auth: true })
@@ -59,7 +56,6 @@ export default function AdminTuitionApproval() {
       toast.success(approvalStatus === 'approved' ? 'Tuition approved' : 'Tuition rejected');
 
       setTuitions((list) => {
-        // বর্তমান filter-এর বাইরে চলে গেলে তালিকা থেকে সরবে
         if (filter !== 'all' && filter !== approvalStatus) {
           return list.filter((item) => item._id !== tuition._id);
         }

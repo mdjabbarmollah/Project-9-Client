@@ -27,7 +27,6 @@ const emptyValues = {
   description: '',
 };
 
-// Tutor নতুন টিউশন পোস্ট করবে। Banner ImgBB-তে আপলোড হয়ে তারপর backend-এ যাবে
 export default function PostTuitionForm() {
   const router = useRouter();
   const { user, loading: userLoading } = useCurrentUser();
@@ -44,7 +43,6 @@ export default function PostTuitionForm() {
     defaultValues: emptyValues,
   });
 
-  // Free plan-এর সীমা দেখানোর জন্য এখন কতটা পোস্ট আছে
   useEffect(() => {
     apiFetch('/api/tuitions/mine', { auth: true })
       .then((list) => setPostCount(list.length))

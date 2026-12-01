@@ -11,7 +11,6 @@ import StatusBadge from '@/components/common/StatusBadge';
 import EmptyState from '@/components/common/EmptyState';
 import { Button } from '@/components/ui/button';
 
-// Student-এর overview: সংখ্যার card, সাম্প্রতিক application ও plan
 export default function StudentOverview() {
   const { user, loading: userLoading } = useCurrentUser();
   const [applications, setApplications] = useState(null);

@@ -4,7 +4,6 @@ import { TuitionCardSkeleton } from '@/components/tuition/TuitionCard';
 
 export const metadata = { title: 'Browse Tuitions | MentorLagbe' };
 
-// useSearchParams ব্যবহার করা component-কে Suspense-এর ভেতরে রাখতে হয়
 export default function TuitionsPage() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">

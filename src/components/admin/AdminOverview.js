@@ -10,7 +10,6 @@ import StatCard from '@/components/dashboard/StatCard';
 import EmptyState from '@/components/common/EmptyState';
 import { Button } from '@/components/ui/button';
 
-// Admin-এর overview: platform-এর সংখ্যা ও অপেক্ষারত টিউশন
 export default function AdminOverview() {
   const [stats, setStats] = useState(null);
   const [pending, setPending] = useState(null);

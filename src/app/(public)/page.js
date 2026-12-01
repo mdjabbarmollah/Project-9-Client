@@ -6,7 +6,6 @@ import StatsTestimonials from '@/components/home/StatsTestimonials';
 import PricingPreview from '@/components/home/PricingPreview';
 import CtaBanner from '@/components/home/CtaBanner';
 
-// Home page: সব section এখানে একসাথে সাজানো
 export default function HomePage() {
   return (
     <>

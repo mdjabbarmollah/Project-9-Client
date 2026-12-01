@@ -3,15 +3,12 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Owner-approved palette: deep indigo primary, amber accent, cool blue-grey surfaces. */
   --background: #F5F7FC;
   --foreground: #16203A;
   --card: #FFFFFF;
   --card-foreground: #16203A;
   --popover: #FFFFFF;
   --popover-foreground: #16203A;
-
-  /* Premium plum/gold replaces the old indigo primary across the whole site. */
   --primary: #3B2630;
   --primary-foreground: #FFFFFF;
 
@@ -19,8 +16,6 @@
   --secondary-foreground: #16203A;
   --muted: #E9EEF7;
   --muted-foreground: #566486;
-
-  /* Amber always carries dark ink - never amber text on a light surface. */
   --accent: #F5B82E;
   --accent-foreground: #16203A;
 
@@ -59,9 +54,6 @@
   --craft-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 48%, rgba(37, 70, 126, 0.05) 100%);
   --craft-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(11, 18, 35, 0.2);
   --craft-shadow-warm: 0 10px 24px -12px rgba(16, 12, 24, 0.45);
-
-  /* Shared premium palette used by the verified panel, stats band, CTA, footer
-     and interactive accents across the whole site. */
   --premium-ink: #100c18;
   --premium-plum: #251728;
   --premium-mauve: #3b2630;
@@ -185,16 +177,10 @@
     @apply bg-background text-foreground;
   }
 }
-
-/* Premium mixed palette shared by the verified panel, stats band, CTA and
-   footer: charcoal-plum base with champagne-gold and soft rose glows. */
 @utility premium-surface {
   background-color: #140e1c;
   background-image: var(--premium-glow), var(--premium-gradient);
 }
-
-/* Colour-only hover treatment for cards and clickable tiles. Text content is
-   untouched; only the colour of the label/icon changes for contrast. */
 .premium-hover {
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
     background-image 180ms ease, box-shadow 180ms ease;

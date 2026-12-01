@@ -11,7 +11,6 @@ import StatusBadge from '@/components/common/StatusBadge';
 import EmptyState from '@/components/common/EmptyState';
 import { Button } from '@/components/ui/button';
 
-// Tutor-এর overview: সংখ্যার card, সাম্প্রতিক applicant ও plan
 export default function TutorOverview() {
   const { user, loading: userLoading } = useCurrentUser();
   const [tuitions, setTuitions] = useState(null);

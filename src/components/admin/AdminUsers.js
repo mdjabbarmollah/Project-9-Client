@@ -14,10 +14,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 const selectClass =
   'h-9 rounded-md border border-input bg-background px-2 text-sm text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50';
 
-// Backend কখনো _id, কখনো id পাঠাতে পারে, তাই দুটোর একটা নেওয়া হবে
 const getUserId = (user) => String(user._id ?? user.id);
 
-// Admin সব user দেখবে, role বদলাবে এবং নাম বা email দিয়ে খুঁজবে
 export default function AdminUsers() {
   const { user: me } = useCurrentUser();
   const [users, setUsers] = useState(null);

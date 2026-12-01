@@ -6,7 +6,6 @@ import { Loader2 } from 'lucide-react';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
 import { roleHome } from '@/components/dashboard/navConfig';
 
-// /dashboard খুললে role অনুযায়ী নিজের overview পাতায় পাঠাবে
 export default function DashboardIndexPage() {
   const router = useRouter();
   const { user, loading } = useCurrentUser();

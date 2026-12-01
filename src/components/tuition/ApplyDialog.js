@@ -31,7 +31,6 @@ const applySchema = z.object({
   studentNote: z.string().trim().max(500, 'Keep your note under 500 characters').optional(),
 });
 
-// একটা field-এর label, input ও error message একসাথে
 function Field({ id, label, error, children }) {
   return (
     <div className="space-y-2">
@@ -42,7 +41,6 @@ function Field({ id, label, error, children }) {
   );
 }
 
-// Student-এর application form। Backend-এ duplicate ও role check আগেই হয়
 export default function ApplyDialog({ open, onOpenChange, tuition }) {
   const {
     register,

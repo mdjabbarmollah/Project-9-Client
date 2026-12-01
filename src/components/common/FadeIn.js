@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 
-// Scroll করে স্ক্রিনে এলে আস্তে fade-in ও উপরে ওঠে
 export default function FadeIn({ children, className = '', delay = 0 }) {
   return (
     <motion.div

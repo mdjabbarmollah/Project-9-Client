@@ -7,7 +7,6 @@ const highlights = [
   'Save your favourite batches for later',
 ];
 
-// Sign in ও sign up পাতার একই layout
 export default function AuthShell({ title, subtitle, footer, children }) {
   return (
     <section className="mx-auto grid min-h-[calc(100vh-8rem)] max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8">

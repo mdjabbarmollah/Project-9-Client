@@ -1,17 +1,4 @@
 #!/usr/bin/env node
-/**
- * Programmatic Playwright QA sweep for the MentorLagbe client.
- *
- * Usage:
- *   npm run qa
- *   QA_BASE_URL=http://localhost:3000 npm run qa
- *
- * Optional credential overrides (demo data from server/src/seed/seed.js):
- *   QA_ADMIN_EMAIL, QA_TUTOR_EMAIL, QA_STUDENT_EMAIL, QA_PASSWORD
- *
- * Chromium is launched directly through @playwright/test; no test runner or
- * playwright.config is required. Results go to qa-results.txt in the client root.
- */
 import { chromium } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -61,7 +48,6 @@ const ROLES = [
 
 const RESULTS = [];
 
-/** Strip any credential-looking value before it reaches a file or stdout. */
 function redact(value) {
   let text = String(value ?? '');
   const secrets = [PASSWORD, ...ROLES.map((role) => role.email)].filter((s) => s && s.length >= 4);
@@ -83,8 +69,6 @@ function urlFor(route) {
   return new URL(route, BASE_URL).toString();
 }
 
-/** Attach per-page listeners. /_next/image and external image failures are
- * deliberately NOT filtered out: they are real broken images and must be reported. */
 function watchPage(page, { expect404 = false } = {}) {
   const consoleErrors = [];
   const failedRequests = [];
@@ -93,7 +77,6 @@ function watchPage(page, { expect404 = false } = {}) {
   page.on('console', (msg) => {
     if (msg.type() !== 'error') return;
     const text = msg.text();
-    // The expected 404 document response for the missing-route probe is not a bug.
     if (expect404 && /failed to load resource/i.test(text) && /\b404\b/.test(text)) return;
     consoleErrors.push(text);
   });
@@ -105,7 +88,7 @@ function watchPage(page, { expect404 = false } = {}) {
   });
   page.on('requestfailed', (request) => {
     const errorText = request.failure()?.errorText || 'request failed';
-    if (errorText === 'net::ERR_ABORTED') return; // navigation noise, not a broken asset
+    if (errorText === 'net::ERR_ABORTED') return;
     if (expect404 && /\b404\b/.test(errorText)) return;
     failedRequests.push(`${errorText} ${request.url()}`);
   });
@@ -125,7 +108,6 @@ async function newContext(browser, width, storageState) {
   });
 }
 
-/** Visit a single route at a single viewport and report all captured problems. */
 async function checkRoute(browser, { group, width, route, storageState, expect404 = false, allowRoleHome = false }) {
   const target = `${width}px ${route}`;
   let context;
@@ -138,14 +120,12 @@ async function checkRoute(browser, { group, width, route, storageState, expect40
     await page.goto(urlFor(route), { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
     await settle(page);
 
-    // K5: the document itself must not scroll horizontally at this width.
     const overflow = await page
       .evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
       .catch(() => 0);
     if (overflow > 1) notes.push(`horizontal document overflow of ${overflow}px`);
 
     const pathname = new URL(page.url()).pathname;
-    // /dashboard deliberately forwards to /dashboard/<role> after login.
     const expectedRedirect = allowRoleHome && /^\/dashboard\/[^/]+\/?$/.test(pathname);
     if (pathname !== route && !expectedRedirect) notes.push(`redirected to ${pathname}`);
 
@@ -181,7 +161,6 @@ async function checkRoute(browser, { group, width, route, storageState, expect40
   }
 }
 
-/** Best-effort discovery of a real tuition id; falls back to a dummy id. */
 async function discoverTuitionId(browser) {
   let context;
   try {
@@ -191,7 +170,6 @@ async function discoverTuitionId(browser) {
     const href = await page.locator('a[href^="/tuitions/"]').first().getAttribute('href').catch(() => null);
     if (href) return new URL(href, BASE_URL).pathname;
   } catch {
-    // The /tuitions sweep itself will report any underlying problem.
   } finally {
     if (context) await context.close().catch(() => {});
   }
@@ -264,7 +242,6 @@ async function checkDarkMode(browser) {
         { timeout: 7_000 },
       );
 
-    // Step 1: toggling turns dark mode on.
     try {
       if (await isDark()) {
         await toggle.click();
@@ -277,7 +254,6 @@ async function checkDarkMode(browser) {
       record('FAIL', 'theme', 'toggle enables dark mode', error.message || String(error));
     }
 
-    // Step 2: the choice survives a reload.
     try {
       await page.reload({ waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
       await settle(page);
@@ -292,7 +268,6 @@ async function checkDarkMode(browser) {
       record('FAIL', 'theme', 'dark mode persists after reload', error.message || String(error));
     }
 
-    // Step 3: toggling back restores light mode.
     try {
       await toggle.click();
       await waitForTheme(false);
@@ -345,7 +320,6 @@ async function main() {
   try {
     browser = await chromium.launch({ headless: true });
 
-    // Public routes, including every viewport width and the deliberate 404 probe.
     const tuitionRoute = await discoverTuitionId(browser);
     const publicRoutes = [
       '/',
@@ -370,10 +344,9 @@ async function main() {
       }
     }
 
-    // Logged-in flows for all three roles.
     for (const role of ROLES) {
       const storageState = await signIn(browser, role);
-      if (!storageState) continue; // FAIL already recorded; keep going with other roles
+      if (!storageState) continue;
       const clone = () => JSON.parse(JSON.stringify(storageState));
       const routes = [...COMMON_DASHBOARD_ROUTES, ...role.routes];
       for (const width of VIEWPORTS) {
@@ -390,7 +363,6 @@ async function main() {
       await checkPrivateReload(browser, role, clone());
     }
 
-    // Theme persistence (runs once in a clean public context).
     await checkDarkMode(browser);
   } catch (error) {
     record('FAIL', 'setup', 'QA run', `unexpected error: ${error.message || String(error)}`);

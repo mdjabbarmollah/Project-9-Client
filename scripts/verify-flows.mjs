@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Extra manual-flow verification required by the current task.
 import { chromium } from '@playwright/test';
 const API = 'http://localhost:5000';
 const WEB = 'http://localhost:3000';
@@ -42,7 +41,6 @@ try {
   const { data: list } = await req('/api/tuitions?limit=50', { expect: 200 });
   const ids = list.tuitions.map((t) => String(t._id));
 
-  // Duplicate application is refused.
   const sadia = await tokenFor('sadia@mentorlagbe.com');
   const target = ids[1];
   const first = await req('/api/applications', {
@@ -62,7 +60,6 @@ try {
     check('duplicate application refused', false, `first status=${first.status}`);
   }
 
-  // Free student can save 5 bookmarks, not 6; cleanup afterwards.
   const imran = await tokenFor('imran@mentorlagbe.com');
   const me = (await req('/api/users/me', { token: imran, expect: 200 })).data;
   const existing = (me.bookmarks || []).map(String);
@@ -76,7 +73,6 @@ try {
   check('free student sixth bookmark refused', sixth.status === 403, `status=${sixth.status}`);
   for (const id of added) await req(`/api/users/bookmarks/${id}`, { method: 'DELETE', token: imran, expect: 200 });
 
-  // Tanvir already has 3 tuitions; a fourth must be refused, with a toast in the UI.
   const tanvir = await tokenFor('tanvir@mentorlagbe.com');
   const mine = (await req('/api/tuitions/mine', { token: tanvir, expect: 200 })).data;
   const fourth = await req('/api/tuitions', {
@@ -93,7 +89,6 @@ try {
   await page.locator('form button[type="submit"]').click();
   await page.waitForURL((u) => u.pathname === '/' || u.pathname.startsWith('/dashboard'));
   await page.goto(WEB + '/dashboard/tutor/post-tuition', { waitUntil: 'networkidle' });
-  // The UI replaces the form with a limit notice once the free quota is used.
   let noticeSeen = false;
   try {
     await page.getByText('Post limit reached').waitFor({ timeout: 12000 });
@@ -102,7 +97,6 @@ try {
   check('free-plan limit notice shown instead of form', noticeSeen);
   await page.close();
 
-  // Rahim accepts Sadia's application; Sadia sees Accepted.
   const rahim = await tokenFor('rahim@mentorlagbe.com');
   let application = (await req('/api/applications/received', { token: rahim, expect: 200 })).data
     .find((a) => a.studentEmail === 'sadia@mentorlagbe.com' && a.tutorEmail === 'rahim@mentorlagbe.com');

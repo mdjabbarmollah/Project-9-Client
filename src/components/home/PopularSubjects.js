@@ -15,7 +15,6 @@ const subjectIcons = {
   English: BookOpen,
 };
 
-// বিষয়ের তালিকা। Hover করলে card সবুজ হয়ে উঠবে
 export default function PopularSubjects() {
   const [stats, setStats] = useState(null);
 

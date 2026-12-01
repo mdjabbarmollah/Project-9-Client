@@ -22,11 +22,9 @@ const signInSchema = z.object({
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
-// Login: validation, BetterAuth দিয়ে sign in, তারপর JWT দিয়ে profile যাচাই
 export default function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  // login-এর পরে যে পাতায় যেতে হবে। URL-এ ?redirect=/path থাকলে সেখানে যাবে
   const next = safeRedirect(searchParams.get('redirect'));
   const { user, loading, refresh } = useCurrentUser();
   const { enabled: googleEnabled, checked: googleChecked } = useGoogleLogin();
@@ -42,8 +40,6 @@ export default function SignInForm() {
     }
 
     setGoogleLoading(true);
-    // BetterAuth resolves a relative callbackURL against its own API origin,
-    // so send the absolute frontend origin to land back on the website.
     const { error } = await authClient.signIn.social({
       provider: 'google',
       callbackURL: `${window.location.origin}${next}`,
@@ -61,7 +57,6 @@ export default function SignInForm() {
     defaultValues: { email: '', password: '' },
   });
 
-  // আগে থেকে login থাকলে এই পাতা দেখানোর দরকার নেই
   useEffect(() => {
     if (!loading && user) {
       router.replace(next);
@@ -80,7 +75,6 @@ export default function SignInForm() {
     }
 
     try {
-      // পুরোনো token থাকলে মুছে নতুন করে নেওয়া হবে
       clearToken();
       await apiFetch('/api/users/me', { auth: true });
       refresh();

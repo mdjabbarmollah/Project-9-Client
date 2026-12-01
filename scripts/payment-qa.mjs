@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-// End-to-end Stripe verification. Uses Stripe TEST cards only.
-// Run with: npm run payment-qa   (backend and frontend must be running)
 import { chromium } from '@playwright/test';
 
 const API = process.env.PAYMENT_QA_API || 'http://localhost:5000';
@@ -84,7 +82,6 @@ const browser = await chromium.launch();
 try {
   const admin = await adminToken();
 
-  // 1 + 2: student clicks Subscribe, pays with 4242, lands on success, one payment, pro plan.
   const student = await makeUser('student', 'pay-ok');
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   let checkoutBody = 'NO BODY';
@@ -117,11 +114,9 @@ try {
   );
   await page.close();
 
-  // 3: replay verify with the same session id must not create a second record.
   await api('/api/payments/verify', { method: 'POST', token: student.token, body: { sessionId } });
   check('replayed verify keeps exactly one record', (await paymentsFor(student.email, admin)).length === 1);
 
-  // 4: declined card keeps the user on free plan with no payment record.
   const declined = await makeUser('student', 'pay-declined');
   const declinedSession = await checkout(declined.token);
   const declinePage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -138,7 +133,6 @@ try {
   check('declined card creates no payment record', (await paymentsFor(declined.email, admin)).length === 0);
   await declinePage.close();
 
-  // 5: cancelling on Stripe reaches /payment/cancel.
   const cancelUser = await makeUser('student', 'pay-cancel');
   const cancelSession = await checkout(cancelUser.token);
   const cancelPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -149,7 +143,6 @@ try {
   check('Stripe cancellation reaches /payment/cancel', true);
   await cancelPage.close();
 
-  // 6: admin Transactions page lists the payment details.
   const adminPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await adminPage.goto(WEB + '/sign-in', { waitUntil: 'networkidle' });
   await adminPage.locator('#email').fill('admin@mentorlagbe.com');

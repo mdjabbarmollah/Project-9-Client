@@ -1,4 +1,3 @@
-// সব section-এর heading একই style-এ থাকবে
 export default function SectionHeading({ badge, title, highlight, description, align = 'center' }) {
   return (
     <div className={`max-w-2xl space-y-4 ${align === 'center' ? 'mx-auto text-center' : 'text-left'}`}>

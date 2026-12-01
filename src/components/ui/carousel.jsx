@@ -71,8 +71,6 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    // Embla reports scroll ability only after it has measured the DOM.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     onSelect(api)
     api.on("reInit", onSelect)
     api.on("select", onSelect)

@@ -1,7 +1,5 @@
 import { GraduationCap } from 'lucide-react';
 
-// Designed cover for subjects that have no direct ImgBB image yet.
-// Uses only palette tokens and fills the same image area as a real cover.
 export default function CoverFallback({ subject, compact = false }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-brand-primary-deep text-white">

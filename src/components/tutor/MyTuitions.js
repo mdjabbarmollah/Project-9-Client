@@ -49,7 +49,6 @@ function ApprovalBadge({ status }) {
   return <Badge className={approvalStyle[status] || ''}>{approvalLabel[status] || status}</Badge>;
 }
 
-// Backend থেকে আসা তথ্য form-এর মতো করে সাজানো
 const toFormValues = (tuition) => ({
   title: tuition.title || '',
   subject: tuition.subject || '',
@@ -61,7 +60,6 @@ const toFormValues = (tuition) => ({
   description: tuition.description || '',
 });
 
-// Edit dialog: তথ্য বদলানো, ছবি বদলানো optional
 function EditTuitionDialog({ tuition, onSaved }) {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -77,7 +75,6 @@ function EditTuitionDialog({ tuition, onSaved }) {
     defaultValues: toFormValues(tuition),
   });
 
-  // Dialog খোলার সময় বর্তমান তথ্য বসবে
   function handleOpenChange(nextOpen) {
     if (nextOpen) {
       reset(toFormValues(tuition));
@@ -146,7 +143,6 @@ function EditTuitionDialog({ tuition, onSaved }) {
   );
 }
 
-// Tutor নিজের সব টিউশন দেখবে, edit, delete ও Active/Closed toggle করবে
 export default function MyTuitions() {
   const [tuitions, setTuitions] = useState(null);
   const [error, setError] = useState('');

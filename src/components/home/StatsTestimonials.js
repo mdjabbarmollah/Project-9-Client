@@ -6,7 +6,6 @@ import SectionHeading from '@/components/common/SectionHeading';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { getPlatformStats } from '@/lib/stats';
 
-// নমুনা feedback। পরে আসল user feedback দিয়ে বদলে দাও
 const testimonials = [
   {
     name: 'Mehedi H.',
@@ -64,8 +63,6 @@ export default function StatsTestimonials() {
         />
 
         <div className="relative mx-auto mt-12 max-w-6xl px-10">
-          {/* No loop: with 3 slides and 2 visible on wide screens the controls
-              would report nothing to scroll and both buttons would be disabled. */}
           <Carousel opts={{ align: 'start' }} className="w-full">
             <CarouselContent className="-ml-4">
               {testimonials.map((item) => (
