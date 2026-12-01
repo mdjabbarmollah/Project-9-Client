@@ -60,6 +60,9 @@
   --premium-cocoa: #5d3b2c;
   --premium-gold: #f5b82e;
   --premium-gold-light: #f8c85c;
+  /* Warm champagne ivory: premium, high-contrast text on every dark surface
+     that uses the plum/cocoa gradient (it never flips with the theme). */
+  --premium-on-dark: #F7EFE1;
   --premium-gradient: linear-gradient(
     150deg,
     var(--premium-ink) 0%,
@@ -72,7 +75,7 @@
 }
 
 .dark {
-  --background: #0B1223;
+  --background: #0A0E1A;
   --foreground: #E6ECFA;
   --card: #121D36;
   --card-foreground: #E6ECFA;
@@ -80,7 +83,7 @@
   --popover-foreground: #E6ECFA;
 
   --primary: #E7C98A;
-  --primary-foreground: #140E1C;
+  --primary-foreground: var(--premium-on-dark);
 
   --secondary: #1B2949;
   --secondary-foreground: #E6ECFA;
@@ -117,9 +120,9 @@
 
   --craft-gradient-primary: var(--premium-gradient);
   --craft-gradient-accent: linear-gradient(135deg, #E9A824 0%, #F5B82E 55%, #F8C85C 100%);
-  --craft-gradient-surface: linear-gradient(160deg, #121D36 0%, #0B1223 100%);
-  --craft-gradient-hero: radial-gradient(circle at 76% 32%, rgba(109, 155, 242, 0.14), transparent 46%), linear-gradient(135deg, #0B1223 0%, #16203A 100%);
-  --craft-gradient-ink: linear-gradient(145deg, #0B1223 0%, #16203A 100%);
+  --craft-gradient-surface: linear-gradient(160deg, #121D36 0%, #0A0E1A 100%);
+  --craft-gradient-hero: radial-gradient(circle at 76% 32%, rgba(109, 155, 242, 0.14), transparent 46%), linear-gradient(135deg, #0A0E1A 0%, #121D36 100%);
+  --craft-gradient-ink: linear-gradient(145deg, #0A0E1A 0%, #121D36 100%);
   --craft-sheen: linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 48%, rgba(245, 184, 46, 0.035) 100%);
   --craft-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
   --craft-shadow-warm: 0 10px 26px -12px rgba(245, 184, 46, 0.16);
@@ -175,6 +178,13 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 82% -8%, rgba(245, 184, 46, 0.07), transparent 44%),
+      radial-gradient(circle at 6% 108%, rgba(109, 155, 242, 0.08), transparent 46%);
+    background-attachment: fixed;
   }
 }
 @utility premium-surface {
