@@ -66,6 +66,7 @@ function CellValue({ value }) {
 export default function PricingPlans() {
   const { user, loading } = useCurrentUser();
   const [audience, setAudience] = useState('student');
+  const [billing, setBilling] = useState('monthly');
   const [checkingOut, setCheckingOut] = useState(false);
 
   const current = AUDIENCES[audience];
@@ -161,6 +162,34 @@ export default function PricingPlans() {
         </div>
       </div>
 
+      <div className="mt-4 flex justify-center">
+        <div
+          role="tablist"
+          aria-label="Billing period"
+          className="inline-flex rounded-full border border-border bg-card p-1 shadow-sm"
+        >
+          {[
+            ['monthly', 'Monthly'],
+            ['yearly', 'Yearly'],
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={billing === key}
+              onClick={() => setBilling(key)}
+              className={`rounded-full px-6 py-2 text-sm font-semibold transition-all duration-300 ${
+                billing === key
+                  ? 'bg-primary text-primary-foreground shadow-md'
+                  : 'text-muted-foreground hover:text-primary'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
         {Object.entries(current.plans).map(([key, plan]) => {
           const isPro = key === 'pro';
@@ -180,8 +209,16 @@ export default function PricingPlans() {
 
               <h3 className="text-2xl font-extrabold text-foreground">{plan.name}</h3>
               <p className="mt-4 flex items-end gap-1">
-                <span className="text-5xl font-extrabold text-foreground">${plan.price}</span>
-                <span className="pb-2 text-muted-foreground">{plan.price ? '/month' : 'forever'}</span>
+                <span className="text-5xl font-extrabold text-foreground">
+                  ${billing === 'yearly' ? plan.price * 12 : plan.price}
+                </span>
+                <span className="pb-2 text-muted-foreground">
+                  {plan.price
+                    ? billing === 'yearly'
+                      ? '/year (12 monthly payments)'
+                      : '/month'
+                    : 'forever'}
+                </span>
               </p>
 
               <ul className="mt-6 space-y-3">

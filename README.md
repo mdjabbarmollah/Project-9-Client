@@ -26,7 +26,7 @@ MentorLagbe is a Next.js web application that connects students with verified tu
 
 ## Links
 
-- **Live frontend:** `<LIVE_FRONTEND_URL>`
+- **Live frontend:** https://projectname9.vercel.app
 - **Client repository:** https://github.com/mdjabbarmollah/Project-9-Client
 - **Server repository:** https://github.com/mdjabbarmollah/Project-9-Server
 
@@ -120,13 +120,15 @@ Every dependency and devDependency declared in `client/package.json`, with a one
 
 Backend seed and smoke-test commands live in the **server repository** — https://github.com/mdjabbarmollah/Project-9-Server — see its README.
 
-## Design: approved palette
+## Design: current palette
 
-`src/app/globals.css` is the single source of colour. The palette is deep indigo with an amber accent and cool blue-grey surfaces, as requested by the owner:
+`src/app/globals.css` is the single source of colour. The current palette uses a deep plum/mauve primary with an amber accent and cool blue-grey surfaces:
 
 | Token | Light | Dark |
 |-------|-------|------|
-| Primary (deep indigo) | `#25467E` | `#6D9BF2` |
+| Primary | `#3B2630` | `#E7C98A` |
+| Brand primary deep | `#100C18` | `#100C18` |
+| Brand primary light | `#5D3B2C` | `#F8C85C` |
 | Accent (amber) | `#F5B82E` | `#F5B82E` |
 | Background (blue-grey) | `#F5F7FC` | `#0B1223` |
 
@@ -138,7 +140,7 @@ At 1024px and wider, signed-in users always see the avatar, name, role badge, Da
 
 ## Copy and testimonials policy
 
-All page copy is original to this project. No logo, image, text or layout was copied from a reference site. **Testimonials on the home page are sample text for demonstration only** — they are labelled as sample in the component comment, in the UI and here in the README.
+All page copy is original to this project. No logo, image, text or layout was copied from a reference site. **Testimonials on the home page are sample text for demonstration only** — they are labelled as sample in the UI and here in the README.
 
 ## Auth redirect behaviour
 
@@ -165,7 +167,7 @@ To add covers: place `math.jpg`, `physics.jpg`, etc. in `server/seed-assets` and
 ## Owner checklist
 
 1. Fill site name, tagline, contact details, social links and GitHub links in `src/lib/site.js` / `.env.example`.
-2. Replace `<LIVE_FRONTEND_URL>` above after deployment. The repository links are already filled in.
+2. The live frontend and repository links above are filled in.
 3. Confirm the supplied direct cover links in `covers.json` (all 12 are populated); re-run `npm run sync-covers` if you edit them.
 4. Add Google keys only if Google login is wanted.
 5. Fill the production `NEXT_PUBLIC_API_URL` and deploy.

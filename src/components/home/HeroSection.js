@@ -109,6 +109,8 @@ export default function HeroSection() {
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <Input
+              id="tuition-search"
+              aria-label="Search tuitions by subject or title"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search by subject or title, e.g. Math"

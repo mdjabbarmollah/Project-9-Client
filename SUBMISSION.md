@@ -41,5 +41,5 @@ Password for **all** accounts below: `Password123`
 
 - Testimonials on the home page are sample text for demonstration only.
 - Google Sign-In is configured; real Google OAuth flow depends on the live Google Cloud credentials.
-- Replace the `<LIVE_FRONTEND_URL>` placeholder in `README.md` with the frontend URL above if required by the submission form.
+- The live URL and repository links are filled in both `README.md` and the root `SUBMISSION.txt`.
 - Rotate all secrets (MongoDB, JWT, BetterAuth, Stripe, ImgBB) after submission testing.

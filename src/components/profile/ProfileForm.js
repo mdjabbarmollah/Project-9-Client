@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -8,14 +8,13 @@ import { toast } from 'sonner';
 import { Camera, Loader2 } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
+import { useImagePicker } from '@/hooks/useImagePicker';
 import FormField from '@/components/common/FormField';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 const profileSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters'),
@@ -46,8 +45,7 @@ const getInitials = (name = '') =>
 
 export default function ProfileForm() {
   const { user, refresh } = useCurrentUser();
-  const [file, setFile] = useState(null);
-  const [preview, setPreview] = useState('');
+  const { file, preview, onChange: onImageChange, clear } = useImagePicker();
 
   const {
     register,
@@ -65,32 +63,8 @@ export default function ProfileForm() {
     }
   }, [user, reset]);
 
-  useEffect(() => {
-    return () => {
-      if (preview) URL.revokeObjectURL(preview);
-    };
-  }, [preview]);
-
-  function handleFileChange(event) {
-    const selected = event.target.files?.[0];
-    if (!selected) return;
-
-    if (!selected.type.startsWith('image/')) {
-      toast.error('Please choose an image file');
-      return;
-    }
-    if (selected.size > MAX_IMAGE_BYTES) {
-      toast.error('Image must be under 5MB');
-      return;
-    }
-
-    setFile(selected);
-    setPreview(URL.createObjectURL(selected));
-  }
-
   function discardChanges() {
-    setFile(null);
-    setPreview('');
+    clear();
     reset({ name: user.name || '', phone: user.phone || '', bio: user.bio || '' });
   }
 
@@ -112,8 +86,7 @@ export default function ProfileForm() {
       });
 
       toast.success('Profile updated');
-      setFile(null);
-      setPreview('');
+      clear();
       refresh();
     } catch (err) {
       toast.error(err.message);
@@ -161,7 +134,7 @@ export default function ProfileForm() {
             <Camera className="h-4 w-4" />
             Choose photo
           </label>
-          <input id="avatar" type="file" accept="image/*" className="sr-only" onChange={handleFileChange} />
+          <input id="avatar" type="file" accept="image/*" className="sr-only" onChange={onImageChange} />
 
           {file && <p className="max-w-full truncate text-xs text-muted-foreground">Selected: {file.name}</p>}
           <p className="text-xs text-muted-foreground">JPG, PNG or WEBP, up to 5MB</p>
